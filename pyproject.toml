@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eda-auto-ds"
+version = "0.1.0"
+description = "Análise exploratória automática para pré-análise de projetos de Machine Learning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "statsmodels>=0.14",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.10",
+    "seaborn>=0.12",
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
+    "typer>=0.9",
+    "pydantic>=2.0",
+    "openpyxl>=3.1",
+    "pyarrow>=14.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4", "mypy>=1.8", "types-PyYAML"]
+
+[project.scripts]
+eda-auto-ds = "eda_auto_ds.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["eda_auto_ds"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["exemplos/relatorios"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_functions = ["test_*"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["eda_auto_ds"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+check_untyped_defs = false

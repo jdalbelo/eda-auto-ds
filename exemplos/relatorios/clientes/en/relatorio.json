@@ -1,0 +1,5049 @@
+{
+  "titulo": "Exploratory Data Analysis Report",
+  "idioma": "en",
+  "gerado_em": "Generated on 2026-11-25 16:07",
+  "origem": "/home/claude/eda-auto-ds/exemplos/dados/clientes_sinteticos.csv",
+  "alvo": "cancelou",
+  "tarefa": "classificacao_binaria",
+  "tarefa_inferida": true,
+  "configuracao": {
+    "idioma": "en",
+    "nivel_significancia": 0.05,
+    "metodo_correcao": "fdr_bh",
+    "semente_aleatoria": 42,
+    "familia_modelo": "auto",
+    "limite_cardinalidade_baixa": 10,
+    "limite_cardinalidade_media": 50,
+    "limite_categoria_rara": 0.01,
+    "limite_quase_constante": 0.99,
+    "limite_correlacao_alta": 0.9,
+    "limite_vif": 10.0,
+    "limite_discreta": 20,
+    "limite_linhas_amostragem": 100000,
+    "limite_linhas_testes_caros": 20000,
+    "usar_isolation_forest": false,
+    "ordens_ordinais": {
+      "escolaridade": [
+        "fundamental",
+        "medio",
+        "superior",
+        "pos"
+      ]
+    },
+    "tipos_manuais": {}
+  },
+  "resultados": {
+    "dimensoes": {
+      "linhas": 2015,
+      "colunas": 13,
+      "memoria_mb": 0.334258
+    },
+    "amostragem": {
+      "aplicada": false,
+      "linhas_originais": 2015,
+      "linhas_analisadas": 2015
+    },
+    "tipos": {
+      "id_cliente": "identificador",
+      "idade": "numerica_continua",
+      "renda": "numerica_continua",
+      "tempo_cliente": "numerica_continua",
+      "plano": "categorica_nominal",
+      "escolaridade": "categorica_ordinal",
+      "cidade": "categorica_nominal",
+      "pais": "constante",
+      "data_cadastro": "datetime",
+      "comentario": "categorica_nominal",
+      "renda_mensal_dobro": "numerica_continua",
+      "cancelamento_confirmado": "binaria",
+      "cancelou": "binaria"
+    },
+    "qualidade": {
+      "dimensoes": {
+        "linhas": 2015,
+        "colunas": 13,
+        "memoria_mb": 0.334258
+      },
+      "duplicatas": {
+        "linhas_duplicadas": 15,
+        "percentual_linhas_duplicadas": 0.7444168734491315,
+        "colunas_duplicadas": []
+      },
+      "inconsistencias": {},
+      "problematicas": {
+        "constantes": [
+          "pais"
+        ],
+        "quase_constantes": [],
+        "alta_cardinalidade": [
+          {
+            "coluna": "cidade",
+            "categorias": 60
+          }
+        ],
+        "identificadores": [
+          "id_cliente"
+        ]
+      },
+      "ausentes": {
+        "total_celulas_ausentes": 209,
+        "por_coluna": {
+          "renda": {
+            "quantidade": 127,
+            "percentual": 6.302729528535981
+          },
+          "escolaridade": {
+            "quantidade": 82,
+            "percentual": 4.069478908188586
+          }
+        },
+        "linhas_com_ausentes": 205,
+        "percentual_linhas_com_ausentes": 10.173697270471465,
+        "maximo_ausentes_por_linha": 2,
+        "mcar": {
+          "aplicavel": true,
+          "estatistica": 403.12894182816495,
+          "graus_liberdade": 3,
+          "p_valor": 4.64941073479126e-87,
+          "rejeita_mcar": true,
+          "colunas": [
+            "idade",
+            "renda",
+            "tempo_cliente",
+            "renda_mensal_dobro"
+          ]
+        },
+        "mecanismo": {
+          "renda": {
+            "classificacao": "provavel_mar",
+            "associacoes": [
+              {
+                "coluna": "idade",
+                "p_valor_ajustado": 2.759527007218988e-69,
+                "tamanho_efeito": 0.9372873014813827
+              }
+            ],
+            "sugerir_indicador": true
+          },
+          "escolaridade": {
+            "classificacao": "compativel_mcar",
+            "associacoes": [],
+            "sugerir_indicador": false
+          }
+        }
+      },
+      "leakage": [
+        {
+          "coluna": "comentario",
+          "motivo": "associacao_quase_perfeita",
+          "pontuacao": 1.0
+        },
+        {
+          "coluna": "cancelamento_confirmado",
+          "motivo": "associacao_quase_perfeita",
+          "pontuacao": 1.0
+        }
+      ]
+    },
+    "univariada": {
+      "numericas": {
+        "idade": {
+          "descricao": {
+            "n": 2015,
+            "media": 41.914143920595535,
+            "mediana": 42.0,
+            "moda": 40.0,
+            "desvio_padrao": 11.841265325025361,
+            "variancia": 140.21556449764796,
+            "minimo": 18.0,
+            "q1": 34.0,
+            "q3": 50.0,
+            "maximo": 79.0,
+            "iqr": 16.0,
+            "assimetria": 0.16442869640359678,
+            "curtose": -0.1918072795880813,
+            "coeficiente_variacao": 0.28251239837936587,
+            "zeros": 0,
+            "negativos": 0
+          },
+          "normalidade": {
+            "aplicavel": true,
+            "n": 2015,
+            "teste_principal": "shapiro_wilk",
+            "normal": false,
+            "amostra_pequena": false,
+            "amostra_grande": false,
+            "testes": {
+              "shapiro_wilk": {
+                "estatistica": 0.9926702351228854,
+                "p_valor": 1.697385250192054e-08,
+                "rejeita_normalidade": true
+              },
+              "dagostino_pearson": {
+                "estatistica": 12.631747573478828,
+                "p_valor": 0.0018073858006821873,
+                "rejeita_normalidade": true
+              },
+              "anderson_darling": {
+                "estatistica": 1.6588598690384515,
+                "p_valor": 0.00029485133728962364,
+                "rejeita_normalidade": true
+              },
+              "lilliefors": {
+                "estatistica": 0.03319200231286751,
+                "p_valor": 0.0009999999999998899,
+                "rejeita_normalidade": true
+              }
+            }
+          },
+          "outliers": {
+            "iqr": {
+              "limite_inferior": 10.0,
+              "limite_superior": 74.0,
+              "quantidade": 7,
+              "proporcao": 0.0034739454094292804
+            },
+            "mad": {
+              "quantidade": 0,
+              "proporcao": 0.0,
+              "mad_zero": false
+            },
+            "extremos": 0,
+            "isolation_forest": null,
+            "recomendacao": "winsorizar"
+          },
+          "transformacao": {
+            "transformacao": "nenhuma",
+            "assimetria_antes": 0.1644286964035963,
+            "assimetria_depois": 0.1644286964035963,
+            "curtose_antes": -0.1918072795880823,
+            "curtose_depois": -0.1918072795880823
+          },
+          "escala": {
+            "escala": "MinMaxScaler",
+            "motivo": "minmax"
+          }
+        },
+        "renda": {
+          "descricao": {
+            "n": 1888,
+            "media": 4957.27373411017,
+            "mediana": 4301.165,
+            "moda": 1151.77,
+            "desvio_padrao": 2731.1309458201986,
+            "variancia": 7459076.2432167325,
+            "minimo": 945.76,
+            "q1": 3089.3050000000003,
+            "q3": 5999.835,
+            "maximo": 25872.3,
+            "iqr": 2910.5299999999997,
+            "assimetria": 1.8471725028447095,
+            "curtose": 5.6571276077270305,
+            "coeficiente_variacao": 0.5509340601927515,
+            "zeros": 0,
+            "negativos": 0
+          },
+          "normalidade": {
+            "aplicavel": true,
+            "n": 1888,
+            "teste_principal": "shapiro_wilk",
+            "normal": false,
+            "amostra_pequena": false,
+            "amostra_grande": false,
+            "testes": {
+              "shapiro_wilk": {
+                "estatistica": 0.8592097247544035,
+                "p_valor": 3.8794639904107144e-38,
+                "rejeita_normalidade": true
+              },
+              "dagostino_pearson": {
+                "estatistica": 748.3322619668876,
+                "p_valor": 3.174782654054748e-163,
+                "rejeita_normalidade": true
+              },
+              "anderson_darling": {
+                "estatistica": 61.547632111062285,
+                "p_valor": 0.0,
+                "rejeita_normalidade": true
+              },
+              "lilliefors": {
+                "estatistica": 0.1249139550425653,
+                "p_valor": 0.0009999999999998899,
+                "rejeita_normalidade": true
+              }
+            }
+          },
+          "outliers": {
+            "iqr": {
+              "limite_inferior": -1276.4899999999998,
+              "limite_superior": 10365.630000000001,
+              "quantidade": 87,
+              "proporcao": 0.04608050847457627
+            },
+            "mad": {
+              "quantidade": 55,
+              "proporcao": 0.02913135593220339,
+              "mad_zero": false
+            },
+            "extremos": 1,
+            "isolation_forest": null,
+            "recomendacao": "transformar"
+          },
+          "transformacao": {
+            "transformacao": "log",
+            "assimetria_antes": 1.8471725028447088,
+            "assimetria_depois": 0.18328967829910414,
+            "curtose_antes": 5.657127607727027,
+            "curtose_depois": -0.08189345370165979
+          },
+          "escala": {
+            "escala": "RobustScaler",
+            "motivo": "robusta"
+          }
+        },
+        "tempo_cliente": {
+          "descricao": {
+            "n": 2015,
+            "media": 23.175682382133996,
+            "mediana": 16.0,
+            "moda": 3.0,
+            "desvio_padrao": 23.187652610457988,
+            "variancia": 537.6672335832792,
+            "minimo": 0.0,
+            "q1": 7.0,
+            "q3": 31.0,
+            "maximo": 194.0,
+            "iqr": 24.0,
+            "assimetria": 2.0731400005383183,
+            "curtose": 6.734456279788195,
+            "coeficiente_variacao": 1.000516499498337,
+            "zeros": 37,
+            "negativos": 0
+          },
+          "normalidade": {
+            "aplicavel": true,
+            "n": 2015,
+            "teste_principal": "shapiro_wilk",
+            "normal": false,
+            "amostra_pequena": false,
+            "amostra_grande": false,
+            "testes": {
+              "shapiro_wilk": {
+                "estatistica": 0.8110840962159717,
+                "p_valor": 1.5127729707026855e-43,
+                "rejeita_normalidade": true
+              },
+              "dagostino_pearson": {
+                "estatistica": 908.2371229302471,
+                "p_valor": 6.00917187395321e-198,
+                "rejeita_normalidade": true
+              },
+              "anderson_darling": {
+                "estatistica": 94.97482745629395,
+                "p_valor": 0.0,
+                "rejeita_normalidade": true
+              },
+              "lilliefors": {
+                "estatistica": 0.15878019941381605,
+                "p_valor": 0.0009999999999998899,
+                "rejeita_normalidade": true
+              }
+            }
+          },
+          "outliers": {
+            "iqr": {
+              "limite_inferior": -29.0,
+              "limite_superior": 67.0,
+              "quantidade": 118,
+              "proporcao": 0.058560794044665014
+            },
+            "mad": {
+              "quantidade": 84,
+              "proporcao": 0.04168734491315137,
+              "mad_zero": false
+            },
+            "extremos": 3,
+            "isolation_forest": null,
+            "recomendacao": "transformar"
+          },
+          "transformacao": {
+            "transformacao": "yeo_johnson",
+            "assimetria_antes": 2.073140000538319,
+            "assimetria_depois": -0.029207453996595162,
+            "curtose_antes": 6.734456279788198,
+            "curtose_depois": -0.4864987291761955
+          },
+          "escala": {
+            "escala": "RobustScaler",
+            "motivo": "robusta"
+          }
+        },
+        "renda_mensal_dobro": {
+          "descricao": {
+            "n": 2015,
+            "media": 9937.280034739455,
+            "mediana": 8606.98,
+            "moda": 2303.54,
+            "desvio_padrao": 5459.805342589848,
+            "variancia": 29809474.378972642,
+            "minimo": 1891.53,
+            "q1": 6194.57,
+            "q3": 12073.035,
+            "maximo": 51744.59,
+            "iqr": 5878.465,
+            "assimetria": 1.8420903588740865,
+            "curtose": 5.589242476035712,
+            "coeficiente_variacao": 0.5494265355814739,
+            "zeros": 0,
+            "negativos": 0
+          },
+          "normalidade": {
+            "aplicavel": true,
+            "n": 2015,
+            "teste_principal": "shapiro_wilk",
+            "normal": false,
+            "amostra_pequena": false,
+            "amostra_grande": false,
+            "testes": {
+              "shapiro_wilk": {
+                "estatistica": 0.8595244647565154,
+                "p_valor": 3.930661132043834e-39,
+                "rejeita_normalidade": true
+              },
+              "dagostino_pearson": {
+                "estatistica": 793.7231360623991,
+                "p_valor": 4.417849577491256e-173,
+                "rejeita_normalidade": true
+              },
+              "anderson_darling": {
+                "estatistica": 65.42927020863135,
+                "p_valor": 0.0,
+                "rejeita_normalidade": true
+              },
+              "lilliefors": {
+                "estatistica": 0.12485327907134047,
+                "p_valor": 0.0009999999999998899,
+                "rejeita_normalidade": true
+              }
+            }
+          },
+          "outliers": {
+            "iqr": {
+              "limite_inferior": -2623.1275000000005,
+              "limite_superior": 20890.7325,
+              "quantidade": 89,
+              "proporcao": 0.044168734491315136
+            },
+            "mad": {
+              "quantidade": 59,
+              "proporcao": 0.029280397022332507,
+              "mad_zero": false
+            },
+            "extremos": 1,
+            "isolation_forest": null,
+            "recomendacao": "transformar"
+          },
+          "transformacao": {
+            "transformacao": "log",
+            "assimetria_antes": 1.842090358874086,
+            "assimetria_depois": 0.18528494487019295,
+            "curtose_antes": 5.589242476035709,
+            "curtose_depois": -0.08081038295469245
+          },
+          "escala": {
+            "escala": "RobustScaler",
+            "motivo": "robusta"
+          }
+        }
+      },
+      "categoricas": {
+        "plano": {
+          "n": 2015,
+          "categorias": 3,
+          "frequencias": [
+            {
+              "categoria": "basico",
+              "quantidade": 993,
+              "proporcao": 0.49280397022332506
+            },
+            {
+              "categoria": "padrao",
+              "quantidade": 725,
+              "proporcao": 0.3598014888337469
+            },
+            {
+              "categoria": "premium",
+              "quantidade": 297,
+              "proporcao": 0.14739454094292803
+            }
+          ],
+          "entropia": 1.4408593610790181,
+          "entropia_normalizada": 0.9090810416167125,
+          "dominante": {
+            "categoria": "basico",
+            "proporcao": 0.49280397022332506
+          },
+          "raras": [],
+          "proporcao_linhas_raras": 0.0,
+          "sugerir_agrupamento": false
+        },
+        "escolaridade": {
+          "n": 1933,
+          "categorias": 4,
+          "frequencias": [
+            {
+              "categoria": "fundamental",
+              "quantidade": 521,
+              "proporcao": 0.2695292291774444
+            },
+            {
+              "categoria": "pos",
+              "quantidade": 510,
+              "proporcao": 0.26383859286083805
+            },
+            {
+              "categoria": "superior",
+              "quantidade": 477,
+              "proporcao": 0.24676668391101914
+            },
+            {
+              "categoria": "medio",
+              "quantidade": 425,
+              "proporcao": 0.21986549405069838
+            }
+          ],
+          "entropia": 1.9956218686957665,
+          "entropia_normalizada": 0.9978109343478833,
+          "dominante": {
+            "categoria": "fundamental",
+            "proporcao": 0.2695292291774444
+          },
+          "raras": [],
+          "proporcao_linhas_raras": 0.0,
+          "sugerir_agrupamento": false
+        },
+        "cidade": {
+          "n": 2015,
+          "categorias": 60,
+          "frequencias": [
+            {
+              "categoria": "cidade_44",
+              "quantidade": 42,
+              "proporcao": 0.020843672456575684
+            },
+            {
+              "categoria": "cidade_59",
+              "quantidade": 42,
+              "proporcao": 0.020843672456575684
+            },
+            {
+              "categoria": "cidade_58",
+              "quantidade": 41,
+              "proporcao": 0.020347394540942927
+            },
+            {
+              "categoria": "cidade_15",
+              "quantidade": 41,
+              "proporcao": 0.020347394540942927
+            },
+            {
+              "categoria": "cidade_25",
+              "quantidade": 41,
+              "proporcao": 0.020347394540942927
+            },
+            {
+              "categoria": "cidade_29",
+              "quantidade": 40,
+              "proporcao": 0.019851116625310174
+            },
+            {
+              "categoria": "cidade_37",
+              "quantidade": 40,
+              "proporcao": 0.019851116625310174
+            },
+            {
+              "categoria": "cidade_30",
+              "quantidade": 40,
+              "proporcao": 0.019851116625310174
+            },
+            {
+              "categoria": "cidade_32",
+              "quantidade": 40,
+              "proporcao": 0.019851116625310174
+            },
+            {
+              "categoria": "cidade_55",
+              "quantidade": 39,
+              "proporcao": 0.01935483870967742
+            },
+            {
+              "categoria": "cidade_50",
+              "quantidade": 39,
+              "proporcao": 0.01935483870967742
+            },
+            {
+              "categoria": "cidade_08",
+              "quantidade": 39,
+              "proporcao": 0.01935483870967742
+            },
+            {
+              "categoria": "cidade_33",
+              "quantidade": 38,
+              "proporcao": 0.018858560794044667
+            },
+            {
+              "categoria": "cidade_27",
+              "quantidade": 38,
+              "proporcao": 0.018858560794044667
+            },
+            {
+              "categoria": "cidade_54",
+              "quantidade": 38,
+              "proporcao": 0.018858560794044667
+            },
+            {
+              "categoria": "cidade_38",
+              "quantidade": 37,
+              "proporcao": 0.01836228287841191
+            },
+            {
+              "categoria": "cidade_49",
+              "quantidade": 37,
+              "proporcao": 0.01836228287841191
+            },
+            {
+              "categoria": "cidade_36",
+              "quantidade": 37,
+              "proporcao": 0.01836228287841191
+            },
+            {
+              "categoria": "cidade_57",
+              "quantidade": 37,
+              "proporcao": 0.01836228287841191
+            },
+            {
+              "categoria": "cidade_18",
+              "quantidade": 37,
+              "proporcao": 0.01836228287841191
+            }
+          ],
+          "entropia": 5.88913093648975,
+          "entropia_normalizada": 0.9969933996861273,
+          "dominante": {
+            "categoria": "cidade_44",
+            "proporcao": 0.020843672456575684
+          },
+          "raras": [
+            "cidade_23"
+          ],
+          "proporcao_linhas_raras": 0.008436724565756825,
+          "sugerir_agrupamento": false
+        },
+        "comentario": {
+          "n": 2015,
+          "categorias": 6,
+          "frequencias": [
+            {
+              "categoria": "tudo certo",
+              "quantidade": 673,
+              "proporcao": 0.33399503722084367
+            },
+            {
+              "categoria": "ótimo atendimento",
+              "quantidade": 624,
+              "proporcao": 0.3096774193548387
+            },
+            {
+              "categoria": "recomendo o serviço",
+              "quantidade": 618,
+              "proporcao": 0.3066997518610422
+            },
+            {
+              "categoria": "preço alto demais",
+              "quantidade": 37,
+              "proporcao": 0.01836228287841191
+            },
+            {
+              "categoria": "atendimento demorado e caro",
+              "quantidade": 36,
+              "proporcao": 0.017866004962779156
+            },
+            {
+              "categoria": "sinal ruim",
+              "quantidade": 27,
+              "proporcao": 0.013399503722084368
+            }
+          ],
+          "entropia": 1.8680889043452071,
+          "entropia_normalizada": 0.7226754368096424,
+          "dominante": {
+            "categoria": "tudo certo",
+            "proporcao": 0.33399503722084367
+          },
+          "raras": [],
+          "proporcao_linhas_raras": 0.0,
+          "sugerir_agrupamento": false
+        },
+        "cancelamento_confirmado": {
+          "n": 2015,
+          "categorias": 2,
+          "frequencias": [
+            {
+              "categoria": "nao",
+              "quantidade": 1915,
+              "proporcao": 0.9503722084367245
+            },
+            {
+              "categoria": "sim",
+              "quantidade": 100,
+              "proporcao": 0.04962779156327544
+            }
+          ],
+          "entropia": 0.28481373380090586,
+          "entropia_normalizada": 0.28481373380090586,
+          "dominante": {
+            "categoria": "nao",
+            "proporcao": 0.9503722084367245
+          },
+          "raras": [],
+          "proporcao_linhas_raras": 0.0,
+          "sugerir_agrupamento": false
+        },
+        "cancelou": {
+          "n": 2015,
+          "categorias": 2,
+          "frequencias": [
+            {
+              "categoria": "0",
+              "quantidade": 1915,
+              "proporcao": 0.9503722084367245
+            },
+            {
+              "categoria": "1",
+              "quantidade": 100,
+              "proporcao": 0.04962779156327544
+            }
+          ],
+          "entropia": 0.28481373380090586,
+          "entropia_normalizada": 0.28481373380090586,
+          "dominante": {
+            "categoria": "0",
+            "proporcao": 0.9503722084367245
+          },
+          "raras": [],
+          "proporcao_linhas_raras": 0.0,
+          "sugerir_agrupamento": false
+        }
+      },
+      "datetime": {
+        "data_cadastro": {
+          "aplicavel": true,
+          "inicio": "2019-01-01T00:00:00",
+          "fim": "2020-10-28T08:00:00",
+          "amplitude_dias": 666,
+          "frequencia": "8h",
+          "mediana_intervalo_dias": 0.3333333333333333,
+          "lacunas": {
+            "quantidade": 0,
+            "maior_dias": 0.0
+          },
+          "sazonalidade": {
+            "dia_da_semana": {
+              "p_valor": 0.9999836608293959,
+              "tamanho_efeito": 0.0027779744621582573,
+              "significativa": false
+            },
+            "mes": {
+              "p_valor": 7.487834838245553e-13,
+              "tamanho_efeito": 0.06064622457544937,
+              "significativa": true
+            }
+          },
+          "sugestao": {
+            "variaveis": [
+              "ano",
+              "mes",
+              "dia_do_mes",
+              "dia_da_semana",
+              "hora",
+              "fim_de_semana",
+              "dias_desde_inicio"
+            ],
+            "ciclicas": [
+              "mes",
+              "dia_da_semana",
+              "hora"
+            ]
+          }
+        }
+      },
+      "estacionariedade": {
+        "coluna_tempo": "data_cadastro",
+        "series": {
+          "idade": {
+            "aplicavel": true,
+            "estatistica": -33.53014119401555,
+            "p_valor": 0.0,
+            "defasagens": 1,
+            "observacoes": 2013,
+            "valores_criticos": {
+              "1%": -3.4336026867364144,
+              "5%": -2.8629768669694458,
+              "10%": -2.5675349256978177
+            },
+            "estacionaria": true
+          },
+          "renda": {
+            "aplicavel": true,
+            "estatistica": -44.44395861652598,
+            "p_valor": 0.0,
+            "defasagens": 0,
+            "observacoes": 1887,
+            "valores_criticos": {
+              "1%": -3.433820173772817,
+              "5%": -2.8630728855421026,
+              "10%": -2.5675860511956827
+            },
+            "estacionaria": true
+          },
+          "tempo_cliente": {
+            "aplicavel": true,
+            "estatistica": -43.396635775135955,
+            "p_valor": 0.0,
+            "defasagens": 0,
+            "observacoes": 2014,
+            "valores_criticos": {
+              "1%": -3.4336010696328323,
+              "5%": -2.8629761530066187,
+              "10%": -2.567534545549574
+            },
+            "estacionaria": true
+          },
+          "renda_mensal_dobro": {
+            "aplicavel": true,
+            "estatistica": -45.861859217268396,
+            "p_valor": 0.0,
+            "defasagens": 0,
+            "observacoes": 2014,
+            "valores_criticos": {
+              "1%": -3.4336010696328323,
+              "5%": -2.8629761530066187,
+              "10%": -2.567534545549574
+            },
+            "estacionaria": true
+          }
+        }
+      }
+    },
+    "bivariada": {
+      "correlacoes": {
+        "aplicavel": true,
+        "colunas": [
+          "idade",
+          "renda",
+          "tempo_cliente",
+          "renda_mensal_dobro"
+        ],
+        "pares": [
+          {
+            "coluna_a": "idade",
+            "coluna_b": "renda",
+            "n": 1888,
+            "pearson": {
+              "coeficiente": 0.05028148477208515,
+              "p_valor": 0.02890924048329377,
+              "p_valor_ajustado": 0.05781848096658754,
+              "magnitude": "desprezivel"
+            },
+            "spearman": {
+              "coeficiente": 0.08928619531567802,
+              "p_valor": 0.00010242393877865155,
+              "p_valor_ajustado": 0.0002048478775573031,
+              "magnitude": "desprezivel"
+            },
+            "kendall": {
+              "coeficiente": 0.061515468006847165,
+              "p_valor": 7.698595081320666e-05,
+              "p_valor_ajustado": 0.00015397190162641332,
+              "magnitude": "desprezivel"
+            }
+          },
+          {
+            "coluna_a": "idade",
+            "coluna_b": "tempo_cliente",
+            "n": 2015,
+            "pearson": {
+              "coeficiente": -0.008652306642971851,
+              "p_valor": 0.6978994819351915,
+              "p_valor_ajustado": 0.6978994819351915,
+              "magnitude": "desprezivel"
+            },
+            "spearman": {
+              "coeficiente": 0.008542560259168018,
+              "p_valor": 0.7015463399716233,
+              "p_valor_ajustado": 0.7015463399716233,
+              "magnitude": "desprezivel"
+            },
+            "kendall": {
+              "coeficiente": 0.005687757697630453,
+              "p_valor": 0.7082490562490023,
+              "p_valor_ajustado": 0.7082490562490023,
+              "magnitude": "desprezivel"
+            }
+          },
+          {
+            "coluna_a": "idade",
+            "coluna_b": "renda_mensal_dobro",
+            "n": 2015,
+            "pearson": {
+              "coeficiente": 0.0503994746554828,
+              "p_valor": 0.0236724883696054,
+              "p_valor_ajustado": 0.05781848096658754,
+              "magnitude": "desprezivel"
+            },
+            "spearman": {
+              "coeficiente": 0.08888281472742957,
+              "p_valor": 6.461996988434073e-05,
+              "p_valor_ajustado": 0.00019385990965302218,
+              "magnitude": "desprezivel"
+            },
+            "kendall": {
+              "coeficiente": 0.061017435668482584,
+              "p_valor": 4.985366154196841e-05,
+              "p_valor_ajustado": 0.00014956098462590522,
+              "magnitude": "desprezivel"
+            }
+          },
+          {
+            "coluna_a": "renda",
+            "coluna_b": "tempo_cliente",
+            "n": 1888,
+            "pearson": {
+              "coeficiente": -0.040839657988351846,
+              "p_valor": 0.07604762549728,
+              "p_valor_ajustado": 0.11407143824592,
+              "magnitude": "desprezivel"
+            },
+            "spearman": {
+              "coeficiente": -0.027768866155353768,
+              "p_valor": 0.2278090657903047,
+              "p_valor_ajustado": 0.34171359868545703,
+              "magnitude": "desprezivel"
+            },
+            "kendall": {
+              "coeficiente": -0.01832529399195453,
+              "p_valor": 0.23760591414955845,
+              "p_valor_ajustado": 0.3564088712243377,
+              "magnitude": "desprezivel"
+            }
+          },
+          {
+            "coluna_a": "renda",
+            "coluna_b": "renda_mensal_dobro",
+            "n": 1888,
+            "pearson": {
+              "coeficiente": 0.9999999999991509,
+              "p_valor": 0.0,
+              "p_valor_ajustado": 0.0,
+              "magnitude": "grande"
+            },
+            "spearman": {
+              "coeficiente": 0.9999999991084505,
+              "p_valor": 0.0,
+              "p_valor_ajustado": 0.0,
+              "magnitude": "grande"
+            },
+            "kendall": {
+              "coeficiente": 0.9999994386163463,
+              "p_valor": 0.0,
+              "p_valor_ajustado": 0.0,
+              "magnitude": "grande"
+            }
+          },
+          {
+            "coluna_a": "tempo_cliente",
+            "coluna_b": "renda_mensal_dobro",
+            "n": 2015,
+            "pearson": {
+              "coeficiente": -0.032923818134472316,
+              "p_valor": 0.13957045109421554,
+              "p_valor_ajustado": 0.16748454131305865,
+              "magnitude": "desprezivel"
+            },
+            "spearman": {
+              "coeficiente": -0.0189647083752311,
+              "p_valor": 0.39485249334096206,
+              "p_valor_ajustado": 0.47382299200915445,
+              "magnitude": "desprezivel"
+            },
+            "kendall": {
+              "coeficiente": -0.012373028301007108,
+              "p_valor": 0.41005517895516397,
+              "p_valor_ajustado": 0.4920662147461967,
+              "magnitude": "desprezivel"
+            }
+          }
+        ],
+        "matriz_pearson": {
+          "colunas": [
+            "idade",
+            "renda",
+            "tempo_cliente",
+            "renda_mensal_dobro"
+          ],
+          "valores": [
+            [
+              1.0,
+              0.050281,
+              -0.008652,
+              0.050399
+            ],
+            [
+              0.050281,
+              1.0,
+              -0.04084,
+              1.0
+            ],
+            [
+              -0.008652,
+              -0.04084,
+              1.0,
+              -0.032924
+            ],
+            [
+              0.050399,
+              1.0,
+              -0.032924,
+              1.0
+            ]
+          ]
+        },
+        "matriz_spearman": {
+          "colunas": [
+            "idade",
+            "renda",
+            "tempo_cliente",
+            "renda_mensal_dobro"
+          ],
+          "valores": [
+            [
+              1.0,
+              0.089286,
+              0.008543,
+              0.088883
+            ],
+            [
+              0.089286,
+              1.0,
+              -0.027769,
+              1.0
+            ],
+            [
+              0.008543,
+              -0.027769,
+              1.0,
+              -0.018965
+            ],
+            [
+              0.088883,
+              1.0,
+              -0.018965,
+              1.0
+            ]
+          ]
+        },
+        "pares_muito_correlacionados": [
+          {
+            "coluna_a": "renda",
+            "coluna_b": "renda_mensal_dobro",
+            "pearson": 0.9999999999991509,
+            "spearman": 0.9999999991084505
+          }
+        ]
+      },
+      "multicolinearidade": {
+        "aplicavel": true,
+        "vif": {
+          "idade": 1.0026141863677025,
+          "renda": 1000000.0,
+          "tempo_cliente": 1.001726286868582,
+          "renda_mensal_dobro": 1000000.0
+        },
+        "colunas_vif_alto": [
+          "renda",
+          "renda_mensal_dobro"
+        ],
+        "numero_condicao": 1537932.131396816,
+        "limite_vif": 10.0
+      },
+      "categoricas": {
+        "aplicavel": true,
+        "colunas": [
+          "plano",
+          "escolaridade",
+          "comentario",
+          "cancelamento_confirmado",
+          "cancelou"
+        ],
+        "pares": [
+          {
+            "coluna_a": "plano",
+            "coluna_b": "escolaridade",
+            "aplicavel": true,
+            "n": 1933,
+            "tabela": [
+              3,
+              4
+            ],
+            "cramer_v": 0.0,
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "esperadas_baixas": false,
+            "aviso_n": null,
+            "teste": "qui_quadrado",
+            "estatistica": 3.6319369999551423,
+            "p_valor": 0.7263412900451502,
+            "graus_liberdade": 6,
+            "significativo": false,
+            "p_valor_ajustado": 0.7263412900451502
+          },
+          {
+            "coluna_a": "plano",
+            "coluna_b": "comentario",
+            "aplicavel": true,
+            "n": 2015,
+            "tabela": [
+              3,
+              6
+            ],
+            "cramer_v": 0.07566712317900039,
+            "magnitude": "desprezivel",
+            "forca": 0.07566712317900039,
+            "esperadas_baixas": true,
+            "aviso_n": null,
+            "teste": "qui_quadrado",
+            "estatistica": 33.05587134439876,
+            "p_valor": 0.0002665589498705708,
+            "graus_liberdade": 10,
+            "significativo": true,
+            "p_valor_ajustado": 0.0004442649164509513
+          },
+          {
+            "coluna_a": "plano",
+            "coluna_b": "cancelamento_confirmado",
+            "aplicavel": true,
+            "n": 2015,
+            "tabela": [
+              3,
+              2
+            ],
+            "cramer_v": 0.09916198251166886,
+            "magnitude": "desprezivel",
+            "forca": 0.09916198251166886,
+            "esperadas_baixas": false,
+            "aviso_n": null,
+            "teste": "qui_quadrado",
+            "estatistica": 21.80484910043467,
+            "p_valor": 1.841353528955999e-05,
+            "graus_liberdade": 2,
+            "significativo": true,
+            "p_valor_ajustado": 3.682707057911998e-05
+          },
+          {
+            "coluna_a": "plano",
+            "coluna_b": "cancelou",
+            "aplicavel": true,
+            "n": 2015,
+            "tabela": [
+              3,
+              2
+            ],
+            "cramer_v": 0.09916198251166886,
+            "magnitude": "desprezivel",
+            "forca": 0.09916198251166886,
+            "esperadas_baixas": false,
+            "aviso_n": null,
+            "teste": "qui_quadrado",
+            "estatistica": 21.80484910043467,
+            "p_valor": 1.841353528955999e-05,
+            "graus_liberdade": 2,
+            "significativo": true,
+            "p_valor_ajustado": 3.682707057911998e-05
+          },
+          {
+            "coluna_a": "escolaridade",
+            "coluna_b": "comentario",
+            "aplicavel": true,
+            "n": 1933,
+            "tabela": [
+              4,
+              6
+            ],
+            "cramer_v": 0.017925515421159083,
+            "magnitude": "desprezivel",
+            "forca": 0.017925515421159083,
+            "esperadas_baixas": false,
+            "aviso_n": null,
+            "teste": "qui_quadrado",
+            "estatistica": 16.868229035335155,
+            "p_valor": 0.3268025502704603,
+            "graus_liberdade": 15,
+            "significativo": false,
+            "p_valor_ajustado": 0.4346609278612947
+          },
+          {
+            "coluna_a": "escolaridade",
+            "coluna_b": "cancelamento_confirmado",
+            "aplicavel": true,
+            "n": 1933,
+            "tabela": [
+              4,
+              2
+            ],
+            "cramer_v": 0.0008010279745789388,
+            "magnitude": "desprezivel",
+            "forca": 0.0008010279745789388,
+            "esperadas_baixas": false,
+            "aviso_n": null,
+            "teste": "qui_quadrado",
+            "estatistica": 3.002792454415565,
+            "p_valor": 0.3911948350751652,
+            "graus_liberdade": 3,
+            "significativo": false,
+            "p_valor_ajustado": 0.4346609278612947
+          },
+          {
+            "coluna_a": "escolaridade",
+            "coluna_b": "cancelou",
+            "aplicavel": true,
+            "n": 1933,
+            "tabela": [
+              4,
+              2
+            ],
+            "cramer_v": 0.0008010279745789388,
+            "magnitude": "desprezivel",
+            "forca": 0.0008010279745789388,
+            "esperadas_baixas": false,
+            "aviso_n": null,
+            "teste": "qui_quadrado",
+            "estatistica": 3.002792454415565,
+            "p_valor": 0.3911948350751652,
+            "graus_liberdade": 3,
+            "significativo": false,
+            "p_valor_ajustado": 0.4346609278612947
+          },
+          {
+            "coluna_a": "comentario",
+            "coluna_b": "cancelamento_confirmado",
+            "aplicavel": true,
+            "n": 2015,
+            "tabela": [
+              6,
+              2
+            ],
+            "cramer_v": 0.9990059639690358,
+            "magnitude": "grande",
+            "forca": 0.9990059639690358,
+            "esperadas_baixas": true,
+            "aviso_n": null,
+            "teste": "qui_quadrado",
+            "estatistica": 2014.9999999999995,
+            "p_valor": 0.0,
+            "graus_liberdade": 5,
+            "significativo": true,
+            "p_valor_ajustado": 0.0
+          },
+          {
+            "coluna_a": "comentario",
+            "coluna_b": "cancelou",
+            "aplicavel": true,
+            "n": 2015,
+            "tabela": [
+              6,
+              2
+            ],
+            "cramer_v": 0.9990059639690358,
+            "magnitude": "grande",
+            "forca": 0.9990059639690358,
+            "esperadas_baixas": true,
+            "aviso_n": null,
+            "teste": "qui_quadrado",
+            "estatistica": 2014.9999999999995,
+            "p_valor": 0.0,
+            "graus_liberdade": 5,
+            "significativo": true,
+            "p_valor_ajustado": 0.0
+          },
+          {
+            "coluna_a": "cancelamento_confirmado",
+            "coluna_b": "cancelou",
+            "aplicavel": true,
+            "n": 2015,
+            "tabela": [
+              2,
+              2
+            ],
+            "cramer_v": 1.0,
+            "magnitude": "grande",
+            "forca": 1.0,
+            "esperadas_baixas": true,
+            "aviso_n": null,
+            "teste": "fisher_exato",
+            "estatistica": null,
+            "p_valor": 4.240171170055367e-172,
+            "significativo": true,
+            "p_valor_ajustado": 1.4133903900184557e-171
+          }
+        ]
+      },
+      "grupos": {
+        "aplicavel": true,
+        "comparacoes": [
+          {
+            "numerica": "idade",
+            "categorica": "plano",
+            "aplicavel": true,
+            "grupos": 3,
+            "n": 2015,
+            "menor_grupo": 297,
+            "normalidade_por_grupo": {
+              "basico": false,
+              "padrao": false,
+              "premium": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 1.6986928422700585,
+              "p_valor": 0.18318471180980767,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 1.5231127044048187,
+            "p_valor": 0.4669391394408494,
+            "tamanho_efeito": 0.0,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "significativo": false,
+            "p_valor_ajustado": 0.7572177433688672
+          },
+          {
+            "numerica": "idade",
+            "categorica": "escolaridade",
+            "aplicavel": true,
+            "grupos": 4,
+            "n": 1933,
+            "menor_grupo": 425,
+            "normalidade_por_grupo": {
+              "fundamental": false,
+              "medio": false,
+              "pos": false,
+              "superior": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.4236783793353886,
+              "p_valor": 0.7360435634729782,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 0.3014883036693931,
+            "p_valor": 0.9597483279479866,
+            "tamanho_efeito": 0.0,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "significativo": false,
+            "p_valor_ajustado": 0.9793602389167145
+          },
+          {
+            "numerica": "idade",
+            "categorica": "comentario",
+            "aplicavel": true,
+            "grupos": 6,
+            "n": 2015,
+            "menor_grupo": 27,
+            "normalidade_por_grupo": {
+              "atendimento demorado e caro": false,
+              "preço alto demais": true,
+              "recomendo o serviço": false,
+              "sinal ruim": true,
+              "tudo certo": false,
+              "ótimo atendimento": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.7772395143886912,
+              "p_valor": 0.5660394504341761,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 10.069421033493425,
+            "p_valor": 0.0732919594768247,
+            "tamanho_efeito": 0.002523355417368554,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.05023301123134621,
+            "significativo": false,
+            "p_valor_ajustado": 0.24430653158941565
+          },
+          {
+            "numerica": "idade",
+            "categorica": "cancelamento_confirmado",
+            "aplicavel": true,
+            "grupos": 2,
+            "n": 2015,
+            "menor_grupo": 100,
+            "normalidade_por_grupo": {
+              "nao": false,
+              "sim": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 1.659089625113521,
+              "p_valor": 0.19787432614359826,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "mann_whitney",
+            "criterio": "nao_normal",
+            "estatistica": 109501.5,
+            "p_valor": 0.015299589791901026,
+            "tamanho_efeito": 0.14361879895561347,
+            "tipo_efeito": "rank_biserial",
+            "ponto_biserial": 0.045828150742116686,
+            "magnitude": "pequeno",
+            "forca": 0.14361879895561347,
+            "significativo": false,
+            "p_valor_ajustado": 0.061198359167604105
+          },
+          {
+            "numerica": "idade",
+            "categorica": "cancelou",
+            "aplicavel": true,
+            "grupos": 2,
+            "n": 2015,
+            "menor_grupo": 100,
+            "normalidade_por_grupo": {
+              "0": false,
+              "1": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 1.659089625113521,
+              "p_valor": 0.19787432614359826,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "mann_whitney",
+            "criterio": "nao_normal",
+            "estatistica": 109501.5,
+            "p_valor": 0.015299589791901026,
+            "tamanho_efeito": 0.14361879895561347,
+            "tipo_efeito": "rank_biserial",
+            "ponto_biserial": 0.045828150742116686,
+            "magnitude": "pequeno",
+            "forca": 0.14361879895561347,
+            "significativo": false,
+            "p_valor_ajustado": 0.061198359167604105
+          },
+          {
+            "numerica": "renda",
+            "categorica": "plano",
+            "aplicavel": true,
+            "grupos": 3,
+            "n": 1888,
+            "menor_grupo": 278,
+            "normalidade_por_grupo": {
+              "basico": false,
+              "padrao": false,
+              "premium": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.6730772340167022,
+              "p_valor": 0.5102589114429212,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 0.04171147585505146,
+            "p_valor": 0.9793602389167145,
+            "tamanho_efeito": 0.0,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "significativo": false,
+            "p_valor_ajustado": 0.9793602389167145
+          },
+          {
+            "numerica": "renda",
+            "categorica": "escolaridade",
+            "aplicavel": true,
+            "grupos": 4,
+            "n": 1810,
+            "menor_grupo": 397,
+            "normalidade_por_grupo": {
+              "fundamental": false,
+              "medio": false,
+              "pos": false,
+              "superior": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.032465857767018026,
+              "p_valor": 0.9921450002508414,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 0.9261261188599528,
+            "p_valor": 0.8191188334671924,
+            "tamanho_efeito": 0.0,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "significativo": false,
+            "p_valor_ajustado": 0.9793602389167145
+          },
+          {
+            "numerica": "renda",
+            "categorica": "comentario",
+            "aplicavel": true,
+            "grupos": 6,
+            "n": 1888,
+            "menor_grupo": 26,
+            "normalidade_por_grupo": {
+              "atendimento demorado e caro": false,
+              "preço alto demais": false,
+              "recomendo o serviço": false,
+              "sinal ruim": false,
+              "tudo certo": false,
+              "ótimo atendimento": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 1.0461767370576043,
+              "p_valor": 0.38871785914868395,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 4.135673319907328,
+            "p_valor": 0.530052420358207,
+            "tamanho_efeito": 0.0,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "significativo": false,
+            "p_valor_ajustado": 0.7572177433688672
+          },
+          {
+            "numerica": "renda",
+            "categorica": "cancelamento_confirmado",
+            "aplicavel": true,
+            "grupos": 2,
+            "n": 1888,
+            "menor_grupo": 96,
+            "normalidade_por_grupo": {
+              "nao": false,
+              "sim": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.6188781178859898,
+              "p_valor": 0.4315633270886199,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "mann_whitney",
+            "criterio": "nao_normal",
+            "estatistica": 82690.0,
+            "p_valor": 0.5227979283447141,
+            "tamanho_efeito": 0.03866722470238093,
+            "tipo_efeito": "rank_biserial",
+            "ponto_biserial": -0.01738187957088583,
+            "magnitude": "desprezivel",
+            "forca": 0.03866722470238093,
+            "significativo": false,
+            "p_valor_ajustado": 0.7572177433688672
+          },
+          {
+            "numerica": "renda",
+            "categorica": "cancelou",
+            "aplicavel": true,
+            "grupos": 2,
+            "n": 1888,
+            "menor_grupo": 96,
+            "normalidade_por_grupo": {
+              "0": false,
+              "1": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.6188781178859898,
+              "p_valor": 0.4315633270886199,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "mann_whitney",
+            "criterio": "nao_normal",
+            "estatistica": 82690.0,
+            "p_valor": 0.5227979283447141,
+            "tamanho_efeito": 0.03866722470238093,
+            "tipo_efeito": "rank_biserial",
+            "ponto_biserial": -0.01738187957088583,
+            "magnitude": "desprezivel",
+            "forca": 0.03866722470238093,
+            "significativo": false,
+            "p_valor_ajustado": 0.7572177433688672
+          },
+          {
+            "numerica": "tempo_cliente",
+            "categorica": "plano",
+            "aplicavel": true,
+            "grupos": 3,
+            "n": 2015,
+            "menor_grupo": 297,
+            "normalidade_por_grupo": {
+              "basico": false,
+              "padrao": false,
+              "premium": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.004234388093806396,
+              "p_valor": 0.9957745731609208,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 4.259649381628478,
+            "p_valor": 0.1188581289478714,
+            "tamanho_efeito": 0.0011230861737716092,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.03351247788170265,
+            "significativo": false,
+            "p_valor_ajustado": 0.3395946541367755
+          },
+          {
+            "numerica": "tempo_cliente",
+            "categorica": "escolaridade",
+            "aplicavel": true,
+            "grupos": 4,
+            "n": 1933,
+            "menor_grupo": 425,
+            "normalidade_por_grupo": {
+              "fundamental": false,
+              "medio": false,
+              "pos": false,
+              "superior": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.0721097205121492,
+              "p_valor": 0.9749038206099144,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 1.8485716005442947,
+            "p_valor": 0.6044226767045251,
+            "tamanho_efeito": 0.0,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "significativo": false,
+            "p_valor_ajustado": 0.8058969022727002
+          },
+          {
+            "numerica": "tempo_cliente",
+            "categorica": "comentario",
+            "aplicavel": true,
+            "grupos": 6,
+            "n": 2015,
+            "menor_grupo": 27,
+            "normalidade_por_grupo": {
+              "atendimento demorado e caro": false,
+              "preço alto demais": false,
+              "recomendo o serviço": false,
+              "sinal ruim": false,
+              "tudo certo": false,
+              "ótimo atendimento": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 1.9252194376408647,
+              "p_valor": 0.08706179860731983,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 18.51395821923479,
+            "p_valor": 0.0023666822618230083,
+            "tamanho_efeito": 0.006726708919479737,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.08201651613839579,
+            "significativo": true,
+            "p_valor_ajustado": 0.01577788174548672
+          },
+          {
+            "numerica": "tempo_cliente",
+            "categorica": "cancelamento_confirmado",
+            "aplicavel": true,
+            "grupos": 2,
+            "n": 2015,
+            "menor_grupo": 100,
+            "normalidade_por_grupo": {
+              "nao": false,
+              "sim": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 5.2973570345127765,
+              "p_valor": 0.02145948692392988,
+              "homogeneas": false
+            },
+            "aviso_n": null,
+            "teste": "mann_whitney",
+            "criterio": "nao_normal",
+            "estatistica": 119057.0,
+            "p_valor": 3.951484330439909e-05,
+            "tamanho_efeito": 0.2434151436031331,
+            "tipo_efeito": "rank_biserial",
+            "ponto_biserial": 0.07300148583185394,
+            "magnitude": "pequeno",
+            "forca": 0.2434151436031331,
+            "significativo": true,
+            "p_valor_ajustado": 0.0003951484330439909
+          },
+          {
+            "numerica": "tempo_cliente",
+            "categorica": "cancelou",
+            "aplicavel": true,
+            "grupos": 2,
+            "n": 2015,
+            "menor_grupo": 100,
+            "normalidade_por_grupo": {
+              "0": false,
+              "1": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 5.2973570345127765,
+              "p_valor": 0.02145948692392988,
+              "homogeneas": false
+            },
+            "aviso_n": null,
+            "teste": "mann_whitney",
+            "criterio": "nao_normal",
+            "estatistica": 119057.0,
+            "p_valor": 3.951484330439909e-05,
+            "tamanho_efeito": 0.2434151436031331,
+            "tipo_efeito": "rank_biserial",
+            "ponto_biserial": 0.07300148583185394,
+            "magnitude": "pequeno",
+            "forca": 0.2434151436031331,
+            "significativo": true,
+            "p_valor_ajustado": 0.0003951484330439909
+          },
+          {
+            "numerica": "renda_mensal_dobro",
+            "categorica": "plano",
+            "aplicavel": true,
+            "grupos": 3,
+            "n": 2015,
+            "menor_grupo": 297,
+            "normalidade_por_grupo": {
+              "basico": false,
+              "padrao": false,
+              "premium": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 1.1903674554596697,
+              "p_valor": 0.30432357604679133,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 0.24248774122906747,
+            "p_valor": 0.8858179082920044,
+            "tamanho_efeito": 0.0,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "significativo": false,
+            "p_valor_ajustado": 0.9793602389167145
+          },
+          {
+            "numerica": "renda_mensal_dobro",
+            "categorica": "escolaridade",
+            "aplicavel": true,
+            "grupos": 4,
+            "n": 1933,
+            "menor_grupo": 425,
+            "normalidade_por_grupo": {
+              "fundamental": false,
+              "medio": false,
+              "pos": false,
+              "superior": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.11103875354207658,
+              "p_valor": 0.9536732712264022,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 0.7816171221946964,
+            "p_valor": 0.8538587324046388,
+            "tamanho_efeito": 0.0,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "significativo": false,
+            "p_valor_ajustado": 0.9793602389167145
+          },
+          {
+            "numerica": "renda_mensal_dobro",
+            "categorica": "comentario",
+            "aplicavel": true,
+            "grupos": 6,
+            "n": 2015,
+            "menor_grupo": 27,
+            "normalidade_por_grupo": {
+              "atendimento demorado e caro": false,
+              "preço alto demais": false,
+              "recomendo o serviço": false,
+              "sinal ruim": false,
+              "tudo certo": false,
+              "ótimo atendimento": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 1.0474256065137855,
+              "p_valor": 0.3879699470199875,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 4.25027877476869,
+            "p_valor": 0.5139730505983988,
+            "tamanho_efeito": 0.0,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "desprezivel",
+            "forca": 0.0,
+            "significativo": false,
+            "p_valor_ajustado": 0.7572177433688672
+          },
+          {
+            "numerica": "renda_mensal_dobro",
+            "categorica": "cancelamento_confirmado",
+            "aplicavel": true,
+            "grupos": 2,
+            "n": 2015,
+            "menor_grupo": 100,
+            "normalidade_por_grupo": {
+              "nao": false,
+              "sim": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.3576751717233326,
+              "p_valor": 0.5498675068573103,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "mann_whitney",
+            "criterio": "nao_normal",
+            "estatistica": 91903.0,
+            "p_valor": 0.49767565736414265,
+            "tamanho_efeito": 0.040177545691906014,
+            "tipo_efeito": "rank_biserial",
+            "ponto_biserial": -0.015290943614635781,
+            "magnitude": "desprezivel",
+            "forca": 0.040177545691906014,
+            "significativo": false,
+            "p_valor_ajustado": 0.7572177433688672
+          },
+          {
+            "numerica": "renda_mensal_dobro",
+            "categorica": "cancelou",
+            "aplicavel": true,
+            "grupos": 2,
+            "n": 2015,
+            "menor_grupo": 100,
+            "normalidade_por_grupo": {
+              "0": false,
+              "1": false
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 0.3576751717233326,
+              "p_valor": 0.5498675068573103,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "mann_whitney",
+            "criterio": "nao_normal",
+            "estatistica": 91903.0,
+            "p_valor": 0.49767565736414265,
+            "tamanho_efeito": 0.040177545691906014,
+            "tipo_efeito": "rank_biserial",
+            "ponto_biserial": -0.015290943614635781,
+            "magnitude": "desprezivel",
+            "forca": 0.040177545691906014,
+            "significativo": false,
+            "p_valor_ajustado": 0.7572177433688672
+          }
+        ]
+      }
+    },
+    "analise_alvo": {
+      "classes": {
+        "classes": [
+          {
+            "classe": "0",
+            "quantidade": 1915,
+            "proporcao": 0.9503722084367245
+          },
+          {
+            "classe": "1",
+            "quantidade": 100,
+            "proporcao": 0.04962779156327544
+          }
+        ],
+        "razao_desbalanceamento": 19.15,
+        "entropia": 0.28481373380090586,
+        "entropia_normalizada": 0.28481373380090586,
+        "nivel": "severo",
+        "maioria": "0",
+        "minoria": "1",
+        "quantidade_minoria": 100,
+        "recomendacoes": [
+          "class_weight",
+          "smote",
+          "undersampling",
+          "estratificar",
+          "metricas"
+        ]
+      },
+      "ranking": {
+        "aplicavel": true,
+        "ranking": [
+          {
+            "coluna": "cancelamento_confirmado",
+            "tipo": "binaria",
+            "familia": "categorica",
+            "eixos": null,
+            "teste": "fisher_exato",
+            "p_valor": 4.240171170055367e-172,
+            "tamanho_efeito": 1.0,
+            "tipo_efeito": "cramer_v",
+            "magnitude": "grande",
+            "forca": 1.0,
+            "n": 2015,
+            "aviso_n": null,
+            "informacao_mutua": 0.19741783656884854,
+            "bruto": {
+              "aplicavel": true,
+              "n": 2015,
+              "tabela": [
+                2,
+                2
+              ],
+              "cramer_v": 1.0,
+              "magnitude": "grande",
+              "forca": 1.0,
+              "esperadas_baixas": true,
+              "aviso_n": null,
+              "teste": "fisher_exato",
+              "estatistica": null,
+              "p_valor": 4.240171170055367e-172,
+              "significativo": true,
+              "tamanho_efeito": 1.0,
+              "tipo_efeito": "cramer_v",
+              "p_valor_ajustado": 1.6960684680221468e-171
+            },
+            "p_valor_ajustado": 1.6960684680221468e-171,
+            "significativo": true,
+            "posicao": 1
+          },
+          {
+            "coluna": "comentario",
+            "tipo": "categorica_nominal",
+            "familia": "categorica",
+            "eixos": null,
+            "teste": "qui_quadrado",
+            "p_valor": 0.0,
+            "tamanho_efeito": 0.9990059639690358,
+            "tipo_efeito": "cramer_v",
+            "magnitude": "grande",
+            "forca": 0.9990059639690358,
+            "n": 2015,
+            "aviso_n": null,
+            "informacao_mutua": 0.19741783656884856,
+            "bruto": {
+              "aplicavel": true,
+              "n": 2015,
+              "tabela": [
+                6,
+                2
+              ],
+              "cramer_v": 0.9990059639690358,
+              "magnitude": "grande",
+              "forca": 0.9990059639690358,
+              "esperadas_baixas": true,
+              "aviso_n": null,
+              "teste": "qui_quadrado",
+              "estatistica": 2014.9999999999995,
+              "p_valor": 0.0,
+              "graus_liberdade": 5,
+              "significativo": true,
+              "tamanho_efeito": 0.9990059639690358,
+              "tipo_efeito": "cramer_v",
+              "p_valor_ajustado": 0.0
+            },
+            "p_valor_ajustado": 0.0,
+            "significativo": true,
+            "posicao": 2
+          },
+          {
+            "coluna": "tempo_cliente",
+            "tipo": "numerica_continua",
+            "familia": "grupos",
+            "eixos": [
+              "tempo_cliente",
+              "cancelou"
+            ],
+            "teste": "mann_whitney",
+            "p_valor": 3.951484330439909e-05,
+            "tamanho_efeito": 0.2434151436031331,
+            "tipo_efeito": "rank_biserial",
+            "magnitude": "pequeno",
+            "forca": 0.2434151436031331,
+            "n": 2015,
+            "aviso_n": null,
+            "informacao_mutua": 0.007648919879108318,
+            "bruto": {
+              "aplicavel": true,
+              "grupos": 2,
+              "n": 2015,
+              "menor_grupo": 100,
+              "normalidade_por_grupo": {
+                "0": false,
+                "1": false
+              },
+              "todos_normais": false,
+              "homogeneidade": {
+                "teste": "brown_forsythe",
+                "estatistica": 5.2973570345127765,
+                "p_valor": 0.02145948692392988,
+                "homogeneas": false
+              },
+              "aviso_n": null,
+              "teste": "mann_whitney",
+              "criterio": "nao_normal",
+              "estatistica": 119057.0,
+              "p_valor": 3.951484330439909e-05,
+              "tamanho_efeito": 0.2434151436031331,
+              "tipo_efeito": "rank_biserial",
+              "ponto_biserial": 0.07300148583185394,
+              "magnitude": "pequeno",
+              "forca": 0.2434151436031331,
+              "significativo": true,
+              "p_valor_ajustado": 7.902968660879818e-05
+            },
+            "p_valor_ajustado": 7.902968660879818e-05,
+            "significativo": true,
+            "posicao": 3
+          },
+          {
+            "coluna": "idade",
+            "tipo": "numerica_continua",
+            "familia": "grupos",
+            "eixos": [
+              "idade",
+              "cancelou"
+            ],
+            "teste": "mann_whitney",
+            "p_valor": 0.015299589791901026,
+            "tamanho_efeito": 0.14361879895561347,
+            "tipo_efeito": "rank_biserial",
+            "magnitude": "pequeno",
+            "forca": 0.14361879895561347,
+            "n": 2015,
+            "aviso_n": null,
+            "informacao_mutua": 0.003234648405981977,
+            "bruto": {
+              "aplicavel": true,
+              "grupos": 2,
+              "n": 2015,
+              "menor_grupo": 100,
+              "normalidade_por_grupo": {
+                "0": false,
+                "1": false
+              },
+              "todos_normais": false,
+              "homogeneidade": {
+                "teste": "brown_forsythe",
+                "estatistica": 1.659089625113521,
+                "p_valor": 0.19787432614359826,
+                "homogeneas": true
+              },
+              "aviso_n": null,
+              "teste": "mann_whitney",
+              "criterio": "nao_normal",
+              "estatistica": 109501.5,
+              "p_valor": 0.015299589791901026,
+              "tamanho_efeito": 0.14361879895561347,
+              "tipo_efeito": "rank_biserial",
+              "ponto_biserial": 0.045828150742116686,
+              "magnitude": "pequeno",
+              "forca": 0.14361879895561347,
+              "significativo": true,
+              "p_valor_ajustado": 0.02447934366704164
+            },
+            "p_valor_ajustado": 0.02447934366704164,
+            "significativo": true,
+            "posicao": 4
+          },
+          {
+            "coluna": "plano",
+            "tipo": "categorica_nominal",
+            "familia": "categorica",
+            "eixos": null,
+            "teste": "qui_quadrado",
+            "p_valor": 1.841353528955999e-05,
+            "tamanho_efeito": 0.09916198251166886,
+            "tipo_efeito": "cramer_v",
+            "magnitude": "desprezivel",
+            "forca": 0.09916198251166886,
+            "n": 2015,
+            "aviso_n": null,
+            "informacao_mutua": 0.005591805461635534,
+            "bruto": {
+              "aplicavel": true,
+              "n": 2015,
+              "tabela": [
+                3,
+                2
+              ],
+              "cramer_v": 0.09916198251166886,
+              "magnitude": "desprezivel",
+              "forca": 0.09916198251166886,
+              "esperadas_baixas": false,
+              "aviso_n": null,
+              "teste": "qui_quadrado",
+              "estatistica": 21.80484910043467,
+              "p_valor": 1.841353528955999e-05,
+              "graus_liberdade": 2,
+              "significativo": true,
+              "tamanho_efeito": 0.09916198251166886,
+              "tipo_efeito": "cramer_v",
+              "p_valor_ajustado": 4.9102760772159976e-05
+            },
+            "p_valor_ajustado": 4.9102760772159976e-05,
+            "significativo": true,
+            "posicao": 5
+          },
+          {
+            "coluna": "renda_mensal_dobro",
+            "tipo": "numerica_continua",
+            "familia": "grupos",
+            "eixos": [
+              "renda_mensal_dobro",
+              "cancelou"
+            ],
+            "teste": "mann_whitney",
+            "p_valor": 0.49767565736414265,
+            "tamanho_efeito": 0.040177545691906014,
+            "tipo_efeito": "rank_biserial",
+            "magnitude": "desprezivel",
+            "forca": 0.040177545691906014,
+            "n": 2015,
+            "aviso_n": null,
+            "informacao_mutua": 0.0,
+            "bruto": {
+              "aplicavel": true,
+              "grupos": 2,
+              "n": 2015,
+              "menor_grupo": 100,
+              "normalidade_por_grupo": {
+                "0": false,
+                "1": false
+              },
+              "todos_normais": false,
+              "homogeneidade": {
+                "teste": "brown_forsythe",
+                "estatistica": 0.3576751717233326,
+                "p_valor": 0.5498675068573103,
+                "homogeneas": true
+              },
+              "aviso_n": null,
+              "teste": "mann_whitney",
+              "criterio": "nao_normal",
+              "estatistica": 91903.0,
+              "p_valor": 0.49767565736414265,
+              "tamanho_efeito": 0.040177545691906014,
+              "tipo_efeito": "rank_biserial",
+              "ponto_biserial": -0.015290943614635781,
+              "magnitude": "desprezivel",
+              "forca": 0.040177545691906014,
+              "significativo": false,
+              "p_valor_ajustado": 0.5227979283447141
+            },
+            "p_valor_ajustado": 0.5227979283447141,
+            "significativo": false,
+            "posicao": 6
+          },
+          {
+            "coluna": "renda",
+            "tipo": "numerica_continua",
+            "familia": "grupos",
+            "eixos": [
+              "renda",
+              "cancelou"
+            ],
+            "teste": "mann_whitney",
+            "p_valor": 0.5227979283447141,
+            "tamanho_efeito": 0.03866722470238093,
+            "tipo_efeito": "rank_biserial",
+            "magnitude": "desprezivel",
+            "forca": 0.03866722470238093,
+            "n": 1888,
+            "aviso_n": null,
+            "informacao_mutua": 0.0,
+            "bruto": {
+              "aplicavel": true,
+              "grupos": 2,
+              "n": 1888,
+              "menor_grupo": 96,
+              "normalidade_por_grupo": {
+                "0": false,
+                "1": false
+              },
+              "todos_normais": false,
+              "homogeneidade": {
+                "teste": "brown_forsythe",
+                "estatistica": 0.6188781178859898,
+                "p_valor": 0.4315633270886199,
+                "homogeneas": true
+              },
+              "aviso_n": null,
+              "teste": "mann_whitney",
+              "criterio": "nao_normal",
+              "estatistica": 82690.0,
+              "p_valor": 0.5227979283447141,
+              "tamanho_efeito": 0.03866722470238093,
+              "tipo_efeito": "rank_biserial",
+              "ponto_biserial": -0.01738187957088583,
+              "magnitude": "desprezivel",
+              "forca": 0.03866722470238093,
+              "significativo": false,
+              "p_valor_ajustado": 0.5227979283447141
+            },
+            "p_valor_ajustado": 0.5227979283447141,
+            "significativo": false,
+            "posicao": 7
+          },
+          {
+            "coluna": "escolaridade",
+            "tipo": "categorica_ordinal",
+            "familia": "categorica",
+            "eixos": null,
+            "teste": "qui_quadrado",
+            "p_valor": 0.3911948350751652,
+            "tamanho_efeito": 0.0008010279745789388,
+            "tipo_efeito": "cramer_v",
+            "magnitude": "desprezivel",
+            "forca": 0.0008010279745789388,
+            "n": 1933,
+            "aviso_n": null,
+            "informacao_mutua": 0.0009626919996805691,
+            "bruto": {
+              "aplicavel": true,
+              "n": 1933,
+              "tabela": [
+                4,
+                2
+              ],
+              "cramer_v": 0.0008010279745789388,
+              "magnitude": "desprezivel",
+              "forca": 0.0008010279745789388,
+              "esperadas_baixas": false,
+              "aviso_n": null,
+              "teste": "qui_quadrado",
+              "estatistica": 3.002792454415565,
+              "p_valor": 0.3911948350751652,
+              "graus_liberdade": 3,
+              "significativo": false,
+              "tamanho_efeito": 0.0008010279745789388,
+              "tipo_efeito": "cramer_v",
+              "p_valor_ajustado": 0.5215931134335536
+            },
+            "p_valor_ajustado": 0.5215931134335536,
+            "significativo": false,
+            "posicao": 8
+          }
+        ],
+        "ignoradas": [
+          {
+            "coluna": "id_cliente",
+            "motivo": "tipo_sem_teste"
+          },
+          {
+            "coluna": "cidade",
+            "motivo": "cardinalidade_alta"
+          },
+          {
+            "coluna": "pais",
+            "motivo": "tipo_sem_teste"
+          },
+          {
+            "coluna": "data_cadastro",
+            "motivo": "tipo_sem_teste"
+          }
+        ]
+      },
+      "divisao": {
+        "estrategia": "temporal",
+        "coluna": "data_cadastro",
+        "motivo": "serie_temporal"
+      }
+    }
+  },
+  "achados": [
+    {
+      "chave": "achados.coluna_constante",
+      "coluna": "pais",
+      "severidade": "alta",
+      "texto": "Column 'pais' is constant or empty and carries no information. Drop it."
+    },
+    {
+      "chave": "achados.leakage_associacao",
+      "coluna": "comentario",
+      "severidade": "alta",
+      "texto": "Column 'comentario' alone predicts the target almost perfectly (score 1.000). Possible data leakage."
+    },
+    {
+      "chave": "achados.leakage_associacao",
+      "coluna": "cancelamento_confirmado",
+      "severidade": "alta",
+      "texto": "Column 'cancelamento_confirmado' alone predicts the target almost perfectly (score 1.000). Possible data leakage."
+    },
+    {
+      "chave": "alvo.classes.severo",
+      "coluna": "cancelou",
+      "severidade": "alta",
+      "texto": "The target 'cancelou' has severe imbalance (ratio = 19.150; '0' vs '1')."
+    },
+    {
+      "chave": "achados.duplicatas_linhas",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "15 duplicated rows (0.7% of the dataset). Remove them before the train/test split so rows do not leak across partitions."
+    },
+    {
+      "chave": "achados.alta_cardinalidade",
+      "coluna": "cidade",
+      "severidade": "media",
+      "texto": "Column 'cidade' has 60 distinct categories; a plain One-Hot would create too many columns."
+    },
+    {
+      "chave": "achados.coluna_id",
+      "coluna": "id_cliente",
+      "severidade": "media",
+      "texto": "Column 'id_cliente' looks like an identifier. Do not use it as a feature."
+    },
+    {
+      "chave": "achados.ausentes_na_coluna",
+      "coluna": "renda",
+      "severidade": "media",
+      "texto": "Column 'renda' has 6.3% missing values."
+    },
+    {
+      "chave": "achados.mcar_rejeitado",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "Little's test rejects MCAR (p < 0.001): missingness does not look completely random."
+    },
+    {
+      "chave": "univariada.outliers.winsorizar",
+      "coluna": "idade",
+      "severidade": "media",
+      "texto": "'idade': 7 outliers by IQR (0.3%) and 0 by MAD. Recommendation: winsorize, capping values at the IQR limits."
+    },
+    {
+      "chave": "univariada.outliers.transformar",
+      "coluna": "renda",
+      "severidade": "media",
+      "texto": "'renda': 87 outliers by IQR (4.6%) and 55 by MAD. Skewness explains much of them; transform the variable before handling them."
+    },
+    {
+      "chave": "univariada.outliers.transformar",
+      "coluna": "tempo_cliente",
+      "severidade": "media",
+      "texto": "'tempo_cliente': 118 outliers by IQR (5.9%) and 84 by MAD. Skewness explains much of them; transform the variable before handling them."
+    },
+    {
+      "chave": "univariada.outliers.transformar",
+      "coluna": "renda_mensal_dobro",
+      "severidade": "media",
+      "texto": "'renda_mensal_dobro': 89 outliers by IQR (4.4%) and 59 by MAD. Skewness explains much of them; transform the variable before handling them."
+    },
+    {
+      "chave": "univariada.categoria_dominante",
+      "coluna": "cancelamento_confirmado",
+      "severidade": "media",
+      "texto": "The dominant category of 'cancelamento_confirmado' is 'nao' (95.0% of rows)."
+    },
+    {
+      "chave": "univariada.categoria_dominante",
+      "coluna": "cancelou",
+      "severidade": "media",
+      "texto": "The dominant category of 'cancelou' is '0' (95.0% of rows)."
+    },
+    {
+      "chave": "bivariada.correlacao_alta",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "'renda' and 'renda_mensal_dobro' are highly correlated (Pearson = 1.000, Spearman = 1.000). Consider dropping one of them or combining them."
+    },
+    {
+      "chave": "bivariada.categoricas.esperadas_baixas",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "The table of 'plano' and 'comentario' has expected frequencies < 5, so chi-square is only approximate. Consider grouping rare categories."
+    },
+    {
+      "chave": "bivariada.categoricas.esperadas_baixas",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "The table of 'comentario' and 'cancelamento_confirmado' has expected frequencies < 5, so chi-square is only approximate. Consider grouping rare categories."
+    },
+    {
+      "chave": "bivariada.categoricas.esperadas_baixas",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "The table of 'comentario' and 'cancelou' has expected frequencies < 5, so chi-square is only approximate. Consider grouping rare categories."
+    },
+    {
+      "chave": "bivariada.vif_alto",
+      "coluna": "renda",
+      "severidade": "media",
+      "texto": "'renda' has VIF = 1000000.000 (limit 10.000): high multicollinearity."
+    },
+    {
+      "chave": "bivariada.vif_alto",
+      "coluna": "renda_mensal_dobro",
+      "severidade": "media",
+      "texto": "'renda_mensal_dobro' has VIF = 1000000.000 (limit 10.000): high multicollinearity."
+    },
+    {
+      "chave": "bivariada.numero_condicao_alto",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "The condition number is 1537932.131 (> 30): there is multicollinearity among the numeric variables."
+    },
+    {
+      "chave": "alvo.recomendacao.smote",
+      "coluna": "cancelou",
+      "severidade": "media",
+      "texto": "Consider SMOTE, applied to the training data only and inside cross-validation, for the minority class of 'cancelou'."
+    },
+    {
+      "chave": "alvo.divisao.temporal",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "Use a temporal split by 'data_cadastro': train on the past and test on the future, without shuffling."
+    },
+    {
+      "chave": "univariada.normalidade.rejeita",
+      "coluna": "idade",
+      "severidade": "baixa",
+      "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'idade' is not normal."
+    },
+    {
+      "chave": "univariada.normalidade.escolha_padrao",
+      "coluna": "idade",
+      "severidade": "baixa",
+      "texto": "With n = 2015, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+    },
+    {
+      "chave": "univariada.assimetria.simetrica",
+      "coluna": "idade",
+      "severidade": "baixa",
+      "texto": "The distribution of 'idade' is approximately symmetric (skewness = 0.164, excess kurtosis = -0.192)."
+    },
+    {
+      "chave": "univariada.transformacao.nenhuma",
+      "coluna": "idade",
+      "severidade": "baixa",
+      "texto": "'idade': no transformation needed (skewness = 0.164)."
+    },
+    {
+      "chave": "univariada.escala.minmax",
+      "coluna": "idade",
+      "severidade": "baixa",
+      "texto": "'idade': MinMaxScaler, because the distribution is not normal and there are almost no outliers."
+    },
+    {
+      "chave": "univariada.normalidade.rejeita",
+      "coluna": "renda",
+      "severidade": "baixa",
+      "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'renda' is not normal."
+    },
+    {
+      "chave": "univariada.normalidade.escolha_padrao",
+      "coluna": "renda",
+      "severidade": "baixa",
+      "texto": "With n = 1888, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+    },
+    {
+      "chave": "univariada.assimetria.direita",
+      "coluna": "renda",
+      "severidade": "baixa",
+      "texto": "The distribution of 'renda' is right-skewed (skewness = 1.847, excess kurtosis = 5.657)."
+    },
+    {
+      "chave": "univariada.transformacao.log",
+      "coluna": "renda",
+      "severidade": "baixa",
+      "texto": "'renda': apply log (skewness from 1.847 to 0.183)."
+    },
+    {
+      "chave": "univariada.escala.robusta",
+      "coluna": "renda",
+      "severidade": "baixa",
+      "texto": "'renda': RobustScaler, because of outliers or strong skewness."
+    },
+    {
+      "chave": "univariada.normalidade.rejeita",
+      "coluna": "tempo_cliente",
+      "severidade": "baixa",
+      "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'tempo_cliente' is not normal."
+    },
+    {
+      "chave": "univariada.normalidade.escolha_padrao",
+      "coluna": "tempo_cliente",
+      "severidade": "baixa",
+      "texto": "With n = 2015, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+    },
+    {
+      "chave": "univariada.assimetria.direita",
+      "coluna": "tempo_cliente",
+      "severidade": "baixa",
+      "texto": "The distribution of 'tempo_cliente' is right-skewed (skewness = 2.073, excess kurtosis = 6.734)."
+    },
+    {
+      "chave": "univariada.transformacao.yeo_johnson",
+      "coluna": "tempo_cliente",
+      "severidade": "baixa",
+      "texto": "'tempo_cliente': apply Yeo-Johnson, which accepts zero and negative values (skewness from 2.073 to -0.029)."
+    },
+    {
+      "chave": "univariada.escala.robusta",
+      "coluna": "tempo_cliente",
+      "severidade": "baixa",
+      "texto": "'tempo_cliente': RobustScaler, because of outliers or strong skewness."
+    },
+    {
+      "chave": "univariada.categoria_dominante",
+      "coluna": "plano",
+      "severidade": "baixa",
+      "texto": "The dominant category of 'plano' is 'basico' (49.3% of rows)."
+    },
+    {
+      "chave": "univariada.entropia",
+      "coluna": "plano",
+      "severidade": "baixa",
+      "texto": "Entropy of 'plano': 1.441 bits (0.909 of the maximum possible)."
+    },
+    {
+      "chave": "univariada.categoria_dominante",
+      "coluna": "escolaridade",
+      "severidade": "baixa",
+      "texto": "The dominant category of 'escolaridade' is 'fundamental' (27.0% of rows)."
+    },
+    {
+      "chave": "univariada.entropia",
+      "coluna": "escolaridade",
+      "severidade": "baixa",
+      "texto": "Entropy of 'escolaridade': 1.996 bits (0.998 of the maximum possible)."
+    },
+    {
+      "chave": "univariada.categoria_dominante",
+      "coluna": "cidade",
+      "severidade": "baixa",
+      "texto": "The dominant category of 'cidade' is 'cidade_44' (2.1% of rows)."
+    },
+    {
+      "chave": "univariada.entropia",
+      "coluna": "cidade",
+      "severidade": "baixa",
+      "texto": "Entropy of 'cidade': 5.889 bits (0.997 of the maximum possible)."
+    },
+    {
+      "chave": "temporal.faixa",
+      "coluna": "data_cadastro",
+      "severidade": "baixa",
+      "texto": "'data_cadastro' spans from 2019-01-01 to 2020-10-28 (666 days)."
+    },
+    {
+      "chave": "temporal.variaveis_derivadas",
+      "coluna": "data_cadastro",
+      "severidade": "baixa",
+      "texto": "Suggested derived features for 'data_cadastro': ano, mes, dia_do_mes, dia_da_semana, hora, fim_de_semana, dias_desde_inicio."
+    },
+    {
+      "chave": "temporal.sazonalidade.mes",
+      "coluna": "data_cadastro",
+      "severidade": "baixa",
+      "texto": "The distribution by month in 'data_cadastro' is not uniform (p < 0.001, effect size = 0.061)."
+    },
+    {
+      "chave": "univariada.categoria_dominante",
+      "coluna": "comentario",
+      "severidade": "baixa",
+      "texto": "The dominant category of 'comentario' is 'tudo certo' (33.4% of rows)."
+    },
+    {
+      "chave": "univariada.entropia",
+      "coluna": "comentario",
+      "severidade": "baixa",
+      "texto": "Entropy of 'comentario': 1.868 bits (0.723 of the maximum possible)."
+    },
+    {
+      "chave": "univariada.normalidade.rejeita",
+      "coluna": "renda_mensal_dobro",
+      "severidade": "baixa",
+      "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'renda_mensal_dobro' is not normal."
+    },
+    {
+      "chave": "univariada.normalidade.escolha_padrao",
+      "coluna": "renda_mensal_dobro",
+      "severidade": "baixa",
+      "texto": "With n = 2015, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+    },
+    {
+      "chave": "univariada.assimetria.direita",
+      "coluna": "renda_mensal_dobro",
+      "severidade": "baixa",
+      "texto": "The distribution of 'renda_mensal_dobro' is right-skewed (skewness = 1.842, excess kurtosis = 5.589)."
+    },
+    {
+      "chave": "univariada.transformacao.log",
+      "coluna": "renda_mensal_dobro",
+      "severidade": "baixa",
+      "texto": "'renda_mensal_dobro': apply log (skewness from 1.842 to 0.185)."
+    },
+    {
+      "chave": "univariada.escala.robusta",
+      "coluna": "renda_mensal_dobro",
+      "severidade": "baixa",
+      "texto": "'renda_mensal_dobro': RobustScaler, because of outliers or strong skewness."
+    },
+    {
+      "chave": "univariada.entropia",
+      "coluna": "cancelamento_confirmado",
+      "severidade": "baixa",
+      "texto": "Entropy of 'cancelamento_confirmado': 0.285 bits (0.285 of the maximum possible)."
+    },
+    {
+      "chave": "univariada.entropia",
+      "coluna": "cancelou",
+      "severidade": "baixa",
+      "texto": "Entropy of 'cancelou': 0.285 bits (0.285 of the maximum possible)."
+    },
+    {
+      "chave": "temporal.adf.estacionaria",
+      "coluna": "idade",
+      "severidade": "baixa",
+      "texto": "ADF on 'idade': p < 0.001 < α = 0.050: H0 is rejected, the series is stationary."
+    },
+    {
+      "chave": "temporal.adf.estacionaria",
+      "coluna": "renda",
+      "severidade": "baixa",
+      "texto": "ADF on 'renda': p < 0.001 < α = 0.050: H0 is rejected, the series is stationary."
+    },
+    {
+      "chave": "temporal.adf.estacionaria",
+      "coluna": "tempo_cliente",
+      "severidade": "baixa",
+      "texto": "ADF on 'tempo_cliente': p < 0.001 < α = 0.050: H0 is rejected, the series is stationary."
+    },
+    {
+      "chave": "temporal.adf.estacionaria",
+      "coluna": "renda_mensal_dobro",
+      "severidade": "baixa",
+      "texto": "ADF on 'renda_mensal_dobro': p < 0.001 < α = 0.050: H0 is rejected, the series is stationary."
+    },
+    {
+      "chave": "bivariada.categoricas.nao_significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p = 0.726, adjusted p = 0.726 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'plano' and 'escolaridade' (Cramér's V = 0.000)."
+    },
+    {
+      "chave": "bivariada.categoricas.significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'plano' and 'comentario' are not independent (Cramér's V = 0.076)."
+    },
+    {
+      "chave": "bivariada.categoricas.significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'plano' and 'cancelamento_confirmado' are not independent (Cramér's V = 0.099)."
+    },
+    {
+      "chave": "bivariada.categoricas.significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'plano' and 'cancelou' are not independent (Cramér's V = 0.099)."
+    },
+    {
+      "chave": "bivariada.categoricas.nao_significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p = 0.327, adjusted p = 0.435 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'escolaridade' and 'comentario' (Cramér's V = 0.018)."
+    },
+    {
+      "chave": "bivariada.categoricas.nao_significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p = 0.391, adjusted p = 0.435 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'escolaridade' and 'cancelamento_confirmado' (Cramér's V = 8.01e-04)."
+    },
+    {
+      "chave": "bivariada.categoricas.nao_significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p = 0.391, adjusted p = 0.435 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'escolaridade' and 'cancelou' (Cramér's V = 8.01e-04)."
+    },
+    {
+      "chave": "bivariada.categoricas.significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'comentario' and 'cancelamento_confirmado' are not independent (Cramér's V = 0.999)."
+    },
+    {
+      "chave": "bivariada.categoricas.significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'comentario' and 'cancelou' are not independent (Cramér's V = 0.999)."
+    },
+    {
+      "chave": "bivariada.categoricas.significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Fisher's exact: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'cancelamento_confirmado' and 'cancelou' are not independent (Cramér's V = 1.000)."
+    },
+    {
+      "chave": "bivariada.categoricas.escolha_fisher",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "The 2×2 table of 'cancelamento_confirmado' and 'cancelou' has expected frequencies < 5: Fisher's exact test was used instead of chi-square."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'idade' by 'plano': normality rejected in at least one group (Brown-Forsythe, p = 0.183): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'idade' by 'plano': p = 0.467, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'idade' by 'escolaridade': normality rejected in at least one group (Brown-Forsythe, p = 0.736): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'idade' by 'escolaridade': p = 0.960, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'idade' by 'comentario': normality rejected in at least one group (Brown-Forsythe, p = 0.566): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'idade' by 'comentario': p = 0.073, adjusted p = 0.244 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.003)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.mann_whitney",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'idade' by 'cancelamento_confirmado': normality rejected in at least one group (Brown-Forsythe, p = 0.198): Mann-Whitney, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'idade' by 'cancelamento_confirmado': p = 0.015, adjusted p = 0.061 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.144)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.mann_whitney",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'idade' by 'cancelou': normality rejected in at least one group (Brown-Forsythe, p = 0.198): Mann-Whitney, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'idade' by 'cancelou': p = 0.015, adjusted p = 0.061 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.144)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda' by 'plano': normality rejected in at least one group (Brown-Forsythe, p = 0.510): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'renda' by 'plano': p = 0.979, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda' by 'escolaridade': normality rejected in at least one group (Brown-Forsythe, p = 0.992): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'renda' by 'escolaridade': p = 0.819, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda' by 'comentario': normality rejected in at least one group (Brown-Forsythe, p = 0.389): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'renda' by 'comentario': p = 0.530, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.mann_whitney",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda' by 'cancelamento_confirmado': normality rejected in at least one group (Brown-Forsythe, p = 0.432): Mann-Whitney, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'renda' by 'cancelamento_confirmado': p = 0.523, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.039)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.mann_whitney",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda' by 'cancelou': normality rejected in at least one group (Brown-Forsythe, p = 0.432): Mann-Whitney, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'renda' by 'cancelou': p = 0.523, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.039)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'tempo_cliente' by 'plano': normality rejected in at least one group (Brown-Forsythe, p = 0.996): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'tempo_cliente' by 'plano': p = 0.119, adjusted p = 0.340 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.001)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'tempo_cliente' by 'escolaridade': normality rejected in at least one group (Brown-Forsythe, p = 0.975): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'tempo_cliente' by 'escolaridade': p = 0.604, adjusted p = 0.806 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'tempo_cliente' by 'comentario': normality rejected in at least one group (Brown-Forsythe, p = 0.087): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'tempo_cliente' by 'comentario': p = 0.002, adjusted p = 0.016 < α = 0.050: H0 is rejected, the groups differ (eta² (Kruskal-Wallis) = 0.007)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.mann_whitney",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'tempo_cliente' by 'cancelamento_confirmado': normality rejected in at least one group (Brown-Forsythe, p = 0.021): Mann-Whitney, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'tempo_cliente' by 'cancelamento_confirmado': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (rank-biserial correlation = 0.243)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.mann_whitney",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'tempo_cliente' by 'cancelou': normality rejected in at least one group (Brown-Forsythe, p = 0.021): Mann-Whitney, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'tempo_cliente' by 'cancelou': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (rank-biserial correlation = 0.243)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda_mensal_dobro' by 'plano': normality rejected in at least one group (Brown-Forsythe, p = 0.304): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'renda_mensal_dobro' by 'plano': p = 0.886, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda_mensal_dobro' by 'escolaridade': normality rejected in at least one group (Brown-Forsythe, p = 0.954): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'renda_mensal_dobro' by 'escolaridade': p = 0.854, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda_mensal_dobro' by 'comentario': normality rejected in at least one group (Brown-Forsythe, p = 0.388): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'renda_mensal_dobro' by 'comentario': p = 0.514, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.mann_whitney",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda_mensal_dobro' by 'cancelamento_confirmado': normality rejected in at least one group (Brown-Forsythe, p = 0.550): Mann-Whitney, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'renda_mensal_dobro' by 'cancelamento_confirmado': p = 0.498, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.040)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.mann_whitney",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'renda_mensal_dobro' by 'cancelou': normality rejected in at least one group (Brown-Forsythe, p = 0.550): Mann-Whitney, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'renda_mensal_dobro' by 'cancelou': p = 0.498, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.040)."
+    },
+    {
+      "chave": "alvo.recomendacao.class_weight",
+      "coluna": "cancelou",
+      "severidade": "baixa",
+      "texto": "Use class_weight='balanced' (or sample weights) when training with the target 'cancelou'."
+    },
+    {
+      "chave": "alvo.recomendacao.undersampling",
+      "coluna": "cancelou",
+      "severidade": "baixa",
+      "texto": "Consider undersampling the majority class of 'cancelou', if the data volume allows it."
+    },
+    {
+      "chave": "alvo.recomendacao.estratificar",
+      "coluna": "cancelou",
+      "severidade": "baixa",
+      "texto": "Stratify the train/test split and cross-validation by the target 'cancelou'."
+    },
+    {
+      "chave": "alvo.recomendacao.metricas",
+      "coluna": "cancelou",
+      "severidade": "baixa",
+      "texto": "Prefer F1, PR-AUC or minority-class recall over accuracy."
+    },
+    {
+      "chave": "bivariada.categoricas.significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Fisher's exact: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'cancelamento_confirmado' and 'cancelou' are not independent (Cramér's V = 1.000)."
+    },
+    {
+      "chave": "bivariada.categoricas.significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'plano' and 'cancelou' are not independent (Cramér's V = 0.099)."
+    },
+    {
+      "chave": "bivariada.categoricas.nao_significativa",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "chi-square: p = 0.391, adjusted p = 0.522 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'escolaridade' and 'cancelou' (Cramér's V = 8.01e-04)."
+    },
+    {
+      "chave": "bivariada.grupos.significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'tempo_cliente' by 'cancelou': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (rank-biserial correlation = 0.243)."
+    },
+    {
+      "chave": "bivariada.grupos.significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'idade' by 'cancelou': p = 0.015, adjusted p = 0.024 < α = 0.050: H0 is rejected, the groups differ (rank-biserial correlation = 0.144)."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'renda_mensal_dobro' by 'cancelou': p = 0.498, adjusted p = 0.523 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.040)."
+    },
+    {
+      "chave": "bivariada.grupos.nao_significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Mann-Whitney of 'renda' by 'cancelou': p = 0.523, adjusted p = 0.523 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.039)."
+    },
+    {
+      "chave": "alvo.ranking.topo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Features most associated with the target 'cancelou', after multiple-comparison correction: cancelamento_confirmado, comentario, tempo_cliente."
+    }
+  ],
+  "codificacao": [
+    {
+      "coluna": "id_cliente",
+      "tipo": "identifier",
+      "precisa_codificador": false,
+      "codificador": "descartar",
+      "codificador_recomendado": "drop the column",
+      "justificativa": "'id_cliente' identifies records and does not generalize; it stays out of the model.",
+      "observacoes": []
+    },
+    {
+      "coluna": "idade",
+      "tipo": "continuous numeric",
+      "precisa_codificador": false,
+      "codificador": "nenhum",
+      "codificador_recomendado": "none (already numeric)",
+      "justificativa": "'idade' is already numeric; only scaling and missing values need handling.",
+      "observacoes": [
+        "Standardize 'idade': linear models and neural networks are sensitive to scale."
+      ]
+    },
+    {
+      "coluna": "renda",
+      "tipo": "continuous numeric",
+      "precisa_codificador": false,
+      "codificador": "nenhum",
+      "codificador_recomendado": "none (already numeric)",
+      "justificativa": "'renda' is already numeric; only scaling and missing values need handling.",
+      "observacoes": [
+        "Standardize 'renda': linear models and neural networks are sensitive to scale."
+      ]
+    },
+    {
+      "coluna": "tempo_cliente",
+      "tipo": "continuous numeric",
+      "precisa_codificador": false,
+      "codificador": "nenhum",
+      "codificador_recomendado": "none (already numeric)",
+      "justificativa": "'tempo_cliente' is already numeric; only scaling and missing values need handling.",
+      "observacoes": [
+        "Standardize 'tempo_cliente': linear models and neural networks are sensitive to scale."
+      ]
+    },
+    {
+      "coluna": "plano",
+      "tipo": "nominal categorical",
+      "precisa_codificador": true,
+      "codificador": "one_hot",
+      "codificador_recomendado": "OneHotEncoder",
+      "justificativa": "'plano' is nominal with 3 categories (up to 10); one-hot is safe and imposes no order.",
+      "observacoes": [
+        "The first category of 'plano' is dropped to avoid perfect multicollinearity.",
+        "New categories in 'plano' become a zero vector (or fall into infrequent) instead of raising an error."
+      ]
+    },
+    {
+      "coluna": "escolaridade",
+      "tipo": "ordinal categorical",
+      "precisa_codificador": true,
+      "codificador": "ordinal",
+      "codificador_recomendado": "OrdinalEncoder (defined order)",
+      "justificativa": "'escolaridade' has a natural order; ordinal encoding preserves it.",
+      "observacoes": [
+        "Values outside the order in 'escolaridade' get code -1.",
+        "The ordinal coding of 'escolaridade' assumes equal distances between levels; check that this makes sense.",
+        "'escolaridade' has 4.1% missing values; impute before encoding."
+      ]
+    },
+    {
+      "coluna": "cidade",
+      "tipo": "nominal categorical",
+      "precisa_codificador": true,
+      "codificador": "alvo",
+      "codificador_recomendado": "TargetEncoder",
+      "justificativa": "'cidade' is nominal with 60 categories (more than 50); target encoding avoids thousands of sparse columns.",
+      "observacoes": [
+        "New categories in 'cidade' get the global target mean.",
+        "The TargetEncoder for 'cidade' is fitted with internal cross-fitting, which reduces target leakage in training."
+      ]
+    },
+    {
+      "coluna": "pais",
+      "tipo": "constant",
+      "precisa_codificador": false,
+      "codificador": "descartar",
+      "codificador_recomendado": "drop the column",
+      "justificativa": "'pais' has a single value and carries no information.",
+      "observacoes": []
+    },
+    {
+      "coluna": "data_cadastro",
+      "tipo": "datetime",
+      "precisa_codificador": true,
+      "codificador": "componentes_datetime",
+      "codificador_recomendado": "date component extraction",
+      "justificativa": "'data_cadastro' is a date; its components (year, month, day of week) are the useful variables.",
+      "observacoes": [
+        "Month and day of week of 'data_cadastro' also enter as sine and cosine, so seasonality stays continuous."
+      ]
+    },
+    {
+      "coluna": "comentario",
+      "tipo": "nominal categorical",
+      "precisa_codificador": true,
+      "codificador": "one_hot",
+      "codificador_recomendado": "OneHotEncoder",
+      "justificativa": "'comentario' is nominal with 6 categories (up to 10); one-hot is safe and imposes no order.",
+      "observacoes": [
+        "The first category of 'comentario' is dropped to avoid perfect multicollinearity.",
+        "New categories in 'comentario' become a zero vector (or fall into infrequent) instead of raising an error."
+      ]
+    },
+    {
+      "coluna": "renda_mensal_dobro",
+      "tipo": "continuous numeric",
+      "precisa_codificador": false,
+      "codificador": "nenhum",
+      "codificador_recomendado": "none (already numeric)",
+      "justificativa": "'renda_mensal_dobro' is already numeric; only scaling and missing values need handling.",
+      "observacoes": [
+        "Standardize 'renda_mensal_dobro': linear models and neural networks are sensitive to scale."
+      ]
+    },
+    {
+      "coluna": "cancelamento_confirmado",
+      "tipo": "binary",
+      "precisa_codificador": true,
+      "codificador": "binario",
+      "codificador_recomendado": "OneHotEncoder (binary, single column)",
+      "justificativa": "'cancelamento_confirmado' has two categories; a single 0/1 column represents it without redundancy.",
+      "observacoes": [
+        "A new value in 'cancelamento_confirmado' is treated as the reference category (zero)."
+      ]
+    }
+  ],
+  "imputacao": [
+    {
+      "coluna": "idade",
+      "estrategia": "mean (SimpleImputer)",
+      "estrategia_id": "media",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'idade' has no missing values today; the median or mean stays in the pipeline as a safeguard for new data.",
+      "observacoes": []
+    },
+    {
+      "coluna": "renda",
+      "estrategia": "iterative imputation (IterativeImputer)",
+      "estrategia_id": "iterativa",
+      "indicador_ausencia": true,
+      "preventiva": false,
+      "justificativa": "'renda' has 6.3% missing values tied to other numeric columns (likely MAR); iterative imputation models the column from the others.",
+      "observacoes": [
+        "Add the missingness indicator for 'renda': it keeps the fact that the value was absent.",
+        "Fit the imputation of 'renda' on the training set only; the generated pipeline already does so."
+      ]
+    },
+    {
+      "coluna": "tempo_cliente",
+      "estrategia": "median (SimpleImputer)",
+      "estrategia_id": "mediana",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'tempo_cliente' has no missing values today; the median or mean stays in the pipeline as a safeguard for new data.",
+      "observacoes": []
+    },
+    {
+      "coluna": "plano",
+      "estrategia": "most frequent (SimpleImputer)",
+      "estrategia_id": "moda",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'plano' has no missing values today; the mode (or the median of the date components) stays in the pipeline as a safeguard.",
+      "observacoes": []
+    },
+    {
+      "coluna": "escolaridade",
+      "estrategia": "most frequent (SimpleImputer)",
+      "estrategia_id": "moda",
+      "indicador_ausencia": false,
+      "preventiva": false,
+      "justificativa": "'escolaridade' has 4.1% missing values; the mode keeps the category within valid values.",
+      "observacoes": []
+    },
+    {
+      "coluna": "cidade",
+      "estrategia": "most frequent (SimpleImputer)",
+      "estrategia_id": "moda",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'cidade' has no missing values today; the mode (or the median of the date components) stays in the pipeline as a safeguard.",
+      "observacoes": []
+    },
+    {
+      "coluna": "data_cadastro",
+      "estrategia": "median (SimpleImputer)",
+      "estrategia_id": "mediana",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'data_cadastro' has no missing values today; the mode (or the median of the date components) stays in the pipeline as a safeguard.",
+      "observacoes": []
+    },
+    {
+      "coluna": "comentario",
+      "estrategia": "most frequent (SimpleImputer)",
+      "estrategia_id": "moda",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'comentario' has no missing values today; the mode (or the median of the date components) stays in the pipeline as a safeguard.",
+      "observacoes": []
+    },
+    {
+      "coluna": "renda_mensal_dobro",
+      "estrategia": "median (SimpleImputer)",
+      "estrategia_id": "mediana",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'renda_mensal_dobro' has no missing values today; the median or mean stays in the pipeline as a safeguard for new data.",
+      "observacoes": []
+    },
+    {
+      "coluna": "cancelamento_confirmado",
+      "estrategia": "most frequent (SimpleImputer)",
+      "estrategia_id": "moda",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'cancelamento_confirmado' has no missing values today; the mode (or the median of the date components) stays in the pipeline as a safeguard.",
+      "observacoes": []
+    }
+  ],
+  "secoes": [
+    {
+      "id": "resumo_executivo",
+      "titulo": "Executive summary",
+      "blocos": [
+        {
+          "tipo": "lista",
+          "itens": [
+            "The dataset has 2015 rows and 13 columns.",
+            "Target variable: 'cancelou' (task inferred: binary classification)."
+          ],
+          "ordenada": false
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "4 high-severity, 20 medium-severity and 100 low-severity findings were recorded."
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "alta",
+              "rotulo": "high",
+              "texto": "Column 'pais' is constant or empty and carries no information. Drop it."
+            },
+            {
+              "severidade": "alta",
+              "rotulo": "high",
+              "texto": "Column 'comentario' alone predicts the target almost perfectly (score 1.000). Possible data leakage."
+            },
+            {
+              "severidade": "alta",
+              "rotulo": "high",
+              "texto": "Column 'cancelamento_confirmado' alone predicts the target almost perfectly (score 1.000). Possible data leakage."
+            },
+            {
+              "severidade": "alta",
+              "rotulo": "high",
+              "texto": "The target 'cancelou' has severe imbalance (ratio = 19.150; '0' vs '1')."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "15 duplicated rows (0.7% of the dataset). Remove them before the train/test split so rows do not leak across partitions."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Column 'cidade' has 60 distinct categories; a plain One-Hot would create too many columns."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Column 'id_cliente' looks like an identifier. Do not use it as a feature."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Column 'renda' has 6.3% missing values."
+            }
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Next steps, in priority order:"
+        },
+        {
+          "tipo": "lista",
+          "itens": [
+            "Investigate and remove possible target leakage: comentario, cancelamento_confirmado.",
+            "Remove the 15 duplicated rows before splitting train and test.",
+            "Drop columns with no predictive value (identifiers, constants or too many missing values): id_cliente, pais.",
+            "Handle missing values as described in the imputation section: renda, escolaridade.",
+            "The target has severe imbalance: adjust weights, metrics and the validation strategy.",
+            "Reduce collinearity (high VIF) in: renda, renda_mensal_dobro.",
+            "Split the data with the recommended strategy: temporal split.",
+            "Use the sugestao_preprocessamento.py file and fit the preprocessor on the training set only."
+          ],
+          "ordenada": true
+        }
+      ]
+    },
+    {
+      "id": "visao_geral",
+      "titulo": "Overview",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "titulo": "Dimensions",
+          "colunas": [
+            "Indicator",
+            "Value"
+          ],
+          "linhas": [
+            [
+              "Rows",
+              "2015"
+            ],
+            [
+              "Columns",
+              "13"
+            ],
+            [
+              "Memory (MB)",
+              "0.334"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Detected types",
+          "colunas": [
+            "Variable",
+            "Type",
+            "Missing"
+          ],
+          "linhas": [
+            [
+              "id_cliente",
+              "identifier",
+              "0.0%"
+            ],
+            [
+              "idade",
+              "continuous numeric",
+              "0.0%"
+            ],
+            [
+              "renda",
+              "continuous numeric",
+              "6.3%"
+            ],
+            [
+              "tempo_cliente",
+              "continuous numeric",
+              "0.0%"
+            ],
+            [
+              "plano",
+              "nominal categorical",
+              "0.0%"
+            ],
+            [
+              "escolaridade",
+              "ordinal categorical",
+              "4.1%"
+            ],
+            [
+              "cidade",
+              "nominal categorical",
+              "0.0%"
+            ],
+            [
+              "pais",
+              "constant",
+              "0.0%"
+            ],
+            [
+              "data_cadastro",
+              "datetime",
+              "0.0%"
+            ],
+            [
+              "comentario",
+              "nominal categorical",
+              "0.0%"
+            ],
+            [
+              "renda_mensal_dobro",
+              "continuous numeric",
+              "0.0%"
+            ],
+            [
+              "cancelamento_confirmado",
+              "binary",
+              "0.0%"
+            ],
+            [
+              "cancelou",
+              "binary",
+              "0.0%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qualidade",
+      "titulo": "Data quality",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Duplicated rows: 15 (0.7% of the total)."
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Missing values",
+          "colunas": [
+            "Variable",
+            "Count",
+            "Percentage",
+            "Mechanism"
+          ],
+          "linhas": [
+            [
+              "renda",
+              "127",
+              "6.3%",
+              "likely MAR"
+            ],
+            [
+              "escolaridade",
+              "82",
+              "4.1%",
+              "consistent with MCAR"
+            ]
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Little's MCAR test: chi-square = 403.129, df = 3, p < 0.001."
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "alta",
+              "rotulo": "high",
+              "texto": "Column 'pais' is constant or empty and carries no information. Drop it."
+            },
+            {
+              "severidade": "alta",
+              "rotulo": "high",
+              "texto": "Column 'comentario' alone predicts the target almost perfectly (score 1.000). Possible data leakage."
+            },
+            {
+              "severidade": "alta",
+              "rotulo": "high",
+              "texto": "Column 'cancelamento_confirmado' alone predicts the target almost perfectly (score 1.000). Possible data leakage."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "15 duplicated rows (0.7% of the dataset). Remove them before the train/test split so rows do not leak across partitions."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Column 'cidade' has 60 distinct categories; a plain One-Hot would create too many columns."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Column 'id_cliente' looks like an identifier. Do not use it as a feature."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Column 'renda' has 6.3% missing values."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Little's test rejects MCAR (p < 0.001): missingness does not look completely random."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "univariada",
+      "titulo": "Univariate analysis",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "titulo": "Numeric variables",
+          "colunas": [
+            "Variable",
+            "n",
+            "Mean",
+            "Median",
+            "Std. deviation",
+            "Skewness",
+            "Kurtosis",
+            "Normality",
+            "Outliers (IQR)",
+            "Transformation",
+            "Scaler"
+          ],
+          "linhas": [
+            [
+              "idade",
+              "2015",
+              "41.914",
+              "42.000",
+              "11.841",
+              "0.164",
+              "-0.192",
+              "Shapiro-Wilk (p < 0.001): no",
+              "0.3%",
+              "none",
+              "MinMaxScaler"
+            ],
+            [
+              "renda",
+              "1888",
+              "4957.274",
+              "4301.165",
+              "2731.131",
+              "1.847",
+              "5.657",
+              "Shapiro-Wilk (p < 0.001): no",
+              "4.6%",
+              "log",
+              "RobustScaler"
+            ],
+            [
+              "tempo_cliente",
+              "2015",
+              "23.176",
+              "16.000",
+              "23.188",
+              "2.073",
+              "6.734",
+              "Shapiro-Wilk (p < 0.001): no",
+              "5.9%",
+              "Yeo-Johnson",
+              "RobustScaler"
+            ],
+            [
+              "renda_mensal_dobro",
+              "2015",
+              "9937.280",
+              "8606.980",
+              "5459.805",
+              "1.842",
+              "5.589",
+              "Shapiro-Wilk (p < 0.001): no",
+              "4.4%",
+              "log",
+              "RobustScaler"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Categorical variables",
+          "colunas": [
+            "Variable",
+            "Categories",
+            "Dominant",
+            "Normalized entropy",
+            "Rare"
+          ],
+          "linhas": [
+            [
+              "plano",
+              "3",
+              "basico (49.3%)",
+              "0.909",
+              "0"
+            ],
+            [
+              "escolaridade",
+              "4",
+              "fundamental (27.0%)",
+              "0.998",
+              "0"
+            ],
+            [
+              "cidade",
+              "60",
+              "cidade_44 (2.1%)",
+              "0.997",
+              "1"
+            ],
+            [
+              "comentario",
+              "6",
+              "tudo certo (33.4%)",
+              "0.723",
+              "0"
+            ],
+            [
+              "cancelamento_confirmado",
+              "2",
+              "nao (95.0%)",
+              "0.285",
+              "0"
+            ],
+            [
+              "cancelou",
+              "2",
+              "0 (95.0%)",
+              "0.285",
+              "0"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Datetime variables",
+          "colunas": [
+            "Variable",
+            "Start",
+            "End",
+            "Frequency",
+            "Gaps"
+          ],
+          "linhas": [
+            [
+              "data_cadastro",
+              "2019-01-01",
+              "2020-10-28",
+              "8h",
+              "0"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Stationarity (ADF)",
+          "colunas": [
+            "Variable",
+            "Statistic",
+            "p",
+            "Stationary"
+          ],
+          "linhas": [
+            [
+              "idade",
+              "-33.530",
+              "< 0.001",
+              "yes"
+            ],
+            [
+              "renda",
+              "-44.444",
+              "< 0.001",
+              "yes"
+            ],
+            [
+              "tempo_cliente",
+              "-43.397",
+              "< 0.001",
+              "yes"
+            ],
+            [
+              "renda_mensal_dobro",
+              "-45.862",
+              "< 0.001",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'idade': 7 outliers by IQR (0.3%) and 0 by MAD. Recommendation: winsorize, capping values at the IQR limits."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'renda': 87 outliers by IQR (4.6%) and 55 by MAD. Skewness explains much of them; transform the variable before handling them."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'tempo_cliente': 118 outliers by IQR (5.9%) and 84 by MAD. Skewness explains much of them; transform the variable before handling them."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'renda_mensal_dobro': 89 outliers by IQR (4.4%) and 59 by MAD. Skewness explains much of them; transform the variable before handling them."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "The dominant category of 'cancelamento_confirmado' is 'nao' (95.0% of rows)."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "The dominant category of 'cancelou' is '0' (95.0% of rows)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'idade' is not normal."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "With n = 2015, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The distribution of 'idade' is approximately symmetric (skewness = 0.164, excess kurtosis = -0.192)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'idade': no transformation needed (skewness = 0.164)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'idade': MinMaxScaler, because the distribution is not normal and there are almost no outliers."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'renda' is not normal."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "With n = 1888, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The distribution of 'renda' is right-skewed (skewness = 1.847, excess kurtosis = 5.657)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda': apply log (skewness from 1.847 to 0.183)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda': RobustScaler, because of outliers or strong skewness."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'tempo_cliente' is not normal."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "With n = 2015, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The distribution of 'tempo_cliente' is right-skewed (skewness = 2.073, excess kurtosis = 6.734)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'tempo_cliente': apply Yeo-Johnson, which accepts zero and negative values (skewness from 2.073 to -0.029)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'tempo_cliente': RobustScaler, because of outliers or strong skewness."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The dominant category of 'plano' is 'basico' (49.3% of rows)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Entropy of 'plano': 1.441 bits (0.909 of the maximum possible)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The dominant category of 'escolaridade' is 'fundamental' (27.0% of rows)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Entropy of 'escolaridade': 1.996 bits (0.998 of the maximum possible)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The dominant category of 'cidade' is 'cidade_44' (2.1% of rows)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Entropy of 'cidade': 5.889 bits (0.997 of the maximum possible)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'data_cadastro' spans from 2019-01-01 to 2020-10-28 (666 days)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Suggested derived features for 'data_cadastro': ano, mes, dia_do_mes, dia_da_semana, hora, fim_de_semana, dias_desde_inicio."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The distribution by month in 'data_cadastro' is not uniform (p < 0.001, effect size = 0.061)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The dominant category of 'comentario' is 'tudo certo' (33.4% of rows)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Entropy of 'comentario': 1.868 bits (0.723 of the maximum possible)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'renda_mensal_dobro' is not normal."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "With n = 2015, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The distribution of 'renda_mensal_dobro' is right-skewed (skewness = 1.842, excess kurtosis = 5.589)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda_mensal_dobro': apply log (skewness from 1.842 to 0.185)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda_mensal_dobro': RobustScaler, because of outliers or strong skewness."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Entropy of 'cancelamento_confirmado': 0.285 bits (0.285 of the maximum possible)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Entropy of 'cancelou': 0.285 bits (0.285 of the maximum possible)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "ADF on 'idade': p < 0.001 < α = 0.050: H0 is rejected, the series is stationary."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "ADF on 'renda': p < 0.001 < α = 0.050: H0 is rejected, the series is stationary."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "ADF on 'tempo_cliente': p < 0.001 < α = 0.050: H0 is rejected, the series is stationary."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "ADF on 'renda_mensal_dobro': p < 0.001 < α = 0.050: H0 is rejected, the series is stationary."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bivariada",
+      "titulo": "Bivariate and multivariate analysis",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "titulo": "Correlations between numeric variables (adjusted p)",
+          "colunas": [
+            "Variable A",
+            "Variable B",
+            "n",
+            "Pearson",
+            "Spearman",
+            "Kendall"
+          ],
+          "linhas": [
+            [
+              "renda",
+              "renda_mensal_dobro",
+              "1888",
+              "1.000 (p < 0.001)",
+              "1.000 (p < 0.001)",
+              "1.000 (p < 0.001)"
+            ],
+            [
+              "idade",
+              "renda",
+              "1888",
+              "0.050 (p 0.058)",
+              "0.089 (p < 0.001)",
+              "0.062 (p < 0.001)"
+            ],
+            [
+              "idade",
+              "renda_mensal_dobro",
+              "2015",
+              "0.050 (p 0.058)",
+              "0.089 (p < 0.001)",
+              "0.061 (p < 0.001)"
+            ],
+            [
+              "renda",
+              "tempo_cliente",
+              "1888",
+              "-0.041 (p 0.114)",
+              "-0.028 (p 0.342)",
+              "-0.018 (p 0.356)"
+            ],
+            [
+              "tempo_cliente",
+              "renda_mensal_dobro",
+              "2015",
+              "-0.033 (p 0.167)",
+              "-0.019 (p 0.474)",
+              "-0.012 (p 0.492)"
+            ],
+            [
+              "idade",
+              "tempo_cliente",
+              "2015",
+              "-0.009 (p 0.698)",
+              "0.009 (p 0.702)",
+              "0.006 (p 0.708)"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Associations between categorical variables",
+          "colunas": [
+            "Variable A",
+            "Variable B",
+            "Test",
+            "Effect size",
+            "Magnitude",
+            "Adjusted p"
+          ],
+          "linhas": [
+            [
+              "cancelamento_confirmado",
+              "cancelou",
+              "Fisher's exact",
+              "1.000",
+              "large",
+              "< 0.001"
+            ],
+            [
+              "comentario",
+              "cancelamento_confirmado",
+              "chi-square",
+              "0.999",
+              "large",
+              "< 0.001"
+            ],
+            [
+              "comentario",
+              "cancelou",
+              "chi-square",
+              "0.999",
+              "large",
+              "< 0.001"
+            ],
+            [
+              "plano",
+              "cancelamento_confirmado",
+              "chi-square",
+              "0.099",
+              "negligible",
+              "< 0.001"
+            ],
+            [
+              "plano",
+              "cancelou",
+              "chi-square",
+              "0.099",
+              "negligible",
+              "< 0.001"
+            ],
+            [
+              "plano",
+              "comentario",
+              "chi-square",
+              "0.076",
+              "negligible",
+              "< 0.001"
+            ],
+            [
+              "escolaridade",
+              "comentario",
+              "chi-square",
+              "0.018",
+              "negligible",
+              "0.435"
+            ],
+            [
+              "escolaridade",
+              "cancelamento_confirmado",
+              "chi-square",
+              "8.01e-04",
+              "negligible",
+              "0.435"
+            ],
+            [
+              "escolaridade",
+              "cancelou",
+              "chi-square",
+              "8.01e-04",
+              "negligible",
+              "0.435"
+            ],
+            [
+              "plano",
+              "escolaridade",
+              "chi-square",
+              "0.000",
+              "negligible",
+              "0.726"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Group comparisons",
+          "colunas": [
+            "Numeric",
+            "Categorical",
+            "Test",
+            "Adjusted p",
+            "Effect size",
+            "Magnitude"
+          ],
+          "linhas": [
+            [
+              "tempo_cliente",
+              "cancelamento_confirmado",
+              "Mann-Whitney",
+              "< 0.001",
+              "rank-biserial correlation = 0.243",
+              "small"
+            ],
+            [
+              "tempo_cliente",
+              "cancelou",
+              "Mann-Whitney",
+              "< 0.001",
+              "rank-biserial correlation = 0.243",
+              "small"
+            ],
+            [
+              "tempo_cliente",
+              "comentario",
+              "Kruskal-Wallis",
+              "0.016",
+              "eta² (Kruskal-Wallis) = 0.007",
+              "negligible"
+            ],
+            [
+              "idade",
+              "cancelamento_confirmado",
+              "Mann-Whitney",
+              "0.061",
+              "rank-biserial correlation = 0.144",
+              "small"
+            ],
+            [
+              "idade",
+              "cancelou",
+              "Mann-Whitney",
+              "0.061",
+              "rank-biserial correlation = 0.144",
+              "small"
+            ],
+            [
+              "idade",
+              "comentario",
+              "Kruskal-Wallis",
+              "0.244",
+              "eta² (Kruskal-Wallis) = 0.003",
+              "negligible"
+            ],
+            [
+              "tempo_cliente",
+              "plano",
+              "Kruskal-Wallis",
+              "0.340",
+              "eta² (Kruskal-Wallis) = 0.001",
+              "negligible"
+            ],
+            [
+              "idade",
+              "plano",
+              "Kruskal-Wallis",
+              "0.757",
+              "eta² (Kruskal-Wallis) = 0.000",
+              "negligible"
+            ],
+            [
+              "renda",
+              "comentario",
+              "Kruskal-Wallis",
+              "0.757",
+              "eta² (Kruskal-Wallis) = 0.000",
+              "negligible"
+            ],
+            [
+              "renda",
+              "cancelamento_confirmado",
+              "Mann-Whitney",
+              "0.757",
+              "rank-biserial correlation = 0.039",
+              "negligible"
+            ],
+            [
+              "renda",
+              "cancelou",
+              "Mann-Whitney",
+              "0.757",
+              "rank-biserial correlation = 0.039",
+              "negligible"
+            ],
+            [
+              "renda_mensal_dobro",
+              "comentario",
+              "Kruskal-Wallis",
+              "0.757",
+              "eta² (Kruskal-Wallis) = 0.000",
+              "negligible"
+            ],
+            [
+              "renda_mensal_dobro",
+              "cancelamento_confirmado",
+              "Mann-Whitney",
+              "0.757",
+              "rank-biserial correlation = 0.040",
+              "negligible"
+            ],
+            [
+              "renda_mensal_dobro",
+              "cancelou",
+              "Mann-Whitney",
+              "0.757",
+              "rank-biserial correlation = 0.040",
+              "negligible"
+            ],
+            [
+              "tempo_cliente",
+              "escolaridade",
+              "Kruskal-Wallis",
+              "0.806",
+              "eta² (Kruskal-Wallis) = 0.000",
+              "negligible"
+            ],
+            [
+              "idade",
+              "escolaridade",
+              "Kruskal-Wallis",
+              "0.979",
+              "eta² (Kruskal-Wallis) = 0.000",
+              "negligible"
+            ],
+            [
+              "renda",
+              "plano",
+              "Kruskal-Wallis",
+              "0.979",
+              "eta² (Kruskal-Wallis) = 0.000",
+              "negligible"
+            ],
+            [
+              "renda",
+              "escolaridade",
+              "Kruskal-Wallis",
+              "0.979",
+              "eta² (Kruskal-Wallis) = 0.000",
+              "negligible"
+            ],
+            [
+              "renda_mensal_dobro",
+              "plano",
+              "Kruskal-Wallis",
+              "0.979",
+              "eta² (Kruskal-Wallis) = 0.000",
+              "negligible"
+            ],
+            [
+              "renda_mensal_dobro",
+              "escolaridade",
+              "Kruskal-Wallis",
+              "0.979",
+              "eta² (Kruskal-Wallis) = 0.000",
+              "negligible"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Variance inflation factor (VIF)",
+          "colunas": [
+            "Variable",
+            "VIF",
+            "Above threshold"
+          ],
+          "linhas": [
+            [
+              "renda",
+              "1000000.000",
+              "yes"
+            ],
+            [
+              "renda_mensal_dobro",
+              "1000000.000",
+              "yes"
+            ],
+            [
+              "idade",
+              "1.003",
+              "no"
+            ],
+            [
+              "tempo_cliente",
+              "1.002",
+              "no"
+            ]
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Condition number of the correlation matrix: 1537932.131."
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'renda' and 'renda_mensal_dobro' are highly correlated (Pearson = 1.000, Spearman = 1.000). Consider dropping one of them or combining them."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "The table of 'plano' and 'comentario' has expected frequencies < 5, so chi-square is only approximate. Consider grouping rare categories."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "The table of 'comentario' and 'cancelamento_confirmado' has expected frequencies < 5, so chi-square is only approximate. Consider grouping rare categories."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "The table of 'comentario' and 'cancelou' has expected frequencies < 5, so chi-square is only approximate. Consider grouping rare categories."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'renda' has VIF = 1000000.000 (limit 10.000): high multicollinearity."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'renda_mensal_dobro' has VIF = 1000000.000 (limit 10.000): high multicollinearity."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "The condition number is 1537932.131 (> 30): there is multicollinearity among the numeric variables."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p = 0.726, adjusted p = 0.726 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'plano' and 'escolaridade' (Cramér's V = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'plano' and 'comentario' are not independent (Cramér's V = 0.076)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'plano' and 'cancelamento_confirmado' are not independent (Cramér's V = 0.099)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'plano' and 'cancelou' are not independent (Cramér's V = 0.099)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p = 0.327, adjusted p = 0.435 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'escolaridade' and 'comentario' (Cramér's V = 0.018)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p = 0.391, adjusted p = 0.435 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'escolaridade' and 'cancelamento_confirmado' (Cramér's V = 8.01e-04)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p = 0.391, adjusted p = 0.435 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'escolaridade' and 'cancelou' (Cramér's V = 8.01e-04)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'comentario' and 'cancelamento_confirmado' are not independent (Cramér's V = 0.999)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'comentario' and 'cancelou' are not independent (Cramér's V = 0.999)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Fisher's exact: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'cancelamento_confirmado' and 'cancelou' are not independent (Cramér's V = 1.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The 2×2 table of 'cancelamento_confirmado' and 'cancelou' has expected frequencies < 5: Fisher's exact test was used instead of chi-square."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'idade' by 'plano': normality rejected in at least one group (Brown-Forsythe, p = 0.183): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'idade' by 'plano': p = 0.467, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'idade' by 'escolaridade': normality rejected in at least one group (Brown-Forsythe, p = 0.736): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'idade' by 'escolaridade': p = 0.960, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'idade' by 'comentario': normality rejected in at least one group (Brown-Forsythe, p = 0.566): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'idade' by 'comentario': p = 0.073, adjusted p = 0.244 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.003)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'idade' by 'cancelamento_confirmado': normality rejected in at least one group (Brown-Forsythe, p = 0.198): Mann-Whitney, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'idade' by 'cancelamento_confirmado': p = 0.015, adjusted p = 0.061 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.144)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'idade' by 'cancelou': normality rejected in at least one group (Brown-Forsythe, p = 0.198): Mann-Whitney, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'idade' by 'cancelou': p = 0.015, adjusted p = 0.061 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.144)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda' by 'plano': normality rejected in at least one group (Brown-Forsythe, p = 0.510): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'renda' by 'plano': p = 0.979, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda' by 'escolaridade': normality rejected in at least one group (Brown-Forsythe, p = 0.992): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'renda' by 'escolaridade': p = 0.819, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda' by 'comentario': normality rejected in at least one group (Brown-Forsythe, p = 0.389): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'renda' by 'comentario': p = 0.530, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda' by 'cancelamento_confirmado': normality rejected in at least one group (Brown-Forsythe, p = 0.432): Mann-Whitney, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'renda' by 'cancelamento_confirmado': p = 0.523, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.039)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda' by 'cancelou': normality rejected in at least one group (Brown-Forsythe, p = 0.432): Mann-Whitney, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'renda' by 'cancelou': p = 0.523, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.039)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'tempo_cliente' by 'plano': normality rejected in at least one group (Brown-Forsythe, p = 0.996): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'tempo_cliente' by 'plano': p = 0.119, adjusted p = 0.340 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.001)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'tempo_cliente' by 'escolaridade': normality rejected in at least one group (Brown-Forsythe, p = 0.975): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'tempo_cliente' by 'escolaridade': p = 0.604, adjusted p = 0.806 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'tempo_cliente' by 'comentario': normality rejected in at least one group (Brown-Forsythe, p = 0.087): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'tempo_cliente' by 'comentario': p = 0.002, adjusted p = 0.016 < α = 0.050: H0 is rejected, the groups differ (eta² (Kruskal-Wallis) = 0.007)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'tempo_cliente' by 'cancelamento_confirmado': normality rejected in at least one group (Brown-Forsythe, p = 0.021): Mann-Whitney, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'tempo_cliente' by 'cancelamento_confirmado': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (rank-biserial correlation = 0.243)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'tempo_cliente' by 'cancelou': normality rejected in at least one group (Brown-Forsythe, p = 0.021): Mann-Whitney, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'tempo_cliente' by 'cancelou': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (rank-biserial correlation = 0.243)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda_mensal_dobro' by 'plano': normality rejected in at least one group (Brown-Forsythe, p = 0.304): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'renda_mensal_dobro' by 'plano': p = 0.886, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda_mensal_dobro' by 'escolaridade': normality rejected in at least one group (Brown-Forsythe, p = 0.954): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'renda_mensal_dobro' by 'escolaridade': p = 0.854, adjusted p = 0.979 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda_mensal_dobro' by 'comentario': normality rejected in at least one group (Brown-Forsythe, p = 0.388): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'renda_mensal_dobro' by 'comentario': p = 0.514, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (eta² (Kruskal-Wallis) = 0.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda_mensal_dobro' by 'cancelamento_confirmado': normality rejected in at least one group (Brown-Forsythe, p = 0.550): Mann-Whitney, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'renda_mensal_dobro' by 'cancelamento_confirmado': p = 0.498, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.040)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'renda_mensal_dobro' by 'cancelou': normality rejected in at least one group (Brown-Forsythe, p = 0.550): Mann-Whitney, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'renda_mensal_dobro' by 'cancelou': p = 0.498, adjusted p = 0.757 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.040)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Fisher's exact: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'cancelamento_confirmado' and 'cancelou' are not independent (Cramér's V = 1.000)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, 'plano' and 'cancelou' are not independent (Cramér's V = 0.099)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "chi-square: p = 0.391, adjusted p = 0.522 ≥ α = 0.050: H0 is not rejected, no evidence of association between 'escolaridade' and 'cancelou' (Cramér's V = 8.01e-04)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'tempo_cliente' by 'cancelou': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (rank-biserial correlation = 0.243)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'idade' by 'cancelou': p = 0.015, adjusted p = 0.024 < α = 0.050: H0 is rejected, the groups differ (rank-biserial correlation = 0.144)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'renda_mensal_dobro' by 'cancelou': p = 0.498, adjusted p = 0.523 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.040)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Mann-Whitney of 'renda' by 'cancelou': p = 0.523, adjusted p = 0.523 ≥ α = 0.050: H0 is not rejected, no evidence that the groups differ (rank-biserial correlation = 0.039)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alvo",
+      "titulo": "Target variable",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "titulo": "Target classes",
+          "colunas": [
+            "Class",
+            "Count",
+            "Percentage"
+          ],
+          "linhas": [
+            [
+              "0",
+              "1915",
+              "95.0%"
+            ],
+            [
+              "1",
+              "100",
+              "5.0%"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Variables ranked by association with the target",
+          "colunas": [
+            "Rank",
+            "Variable",
+            "Type",
+            "Test",
+            "Adjusted p",
+            "Significant",
+            "Effect size",
+            "Mutual information"
+          ],
+          "linhas": [
+            [
+              "1",
+              "cancelamento_confirmado",
+              "binary",
+              "Fisher's exact",
+              "< 0.001",
+              "yes",
+              "1.000 (large)",
+              "0.197"
+            ],
+            [
+              "2",
+              "comentario",
+              "nominal categorical",
+              "chi-square",
+              "< 0.001",
+              "yes",
+              "0.999 (large)",
+              "0.197"
+            ],
+            [
+              "3",
+              "tempo_cliente",
+              "continuous numeric",
+              "Mann-Whitney",
+              "< 0.001",
+              "yes",
+              "0.243 (small)",
+              "0.008"
+            ],
+            [
+              "4",
+              "idade",
+              "continuous numeric",
+              "Mann-Whitney",
+              "0.024",
+              "yes",
+              "0.144 (small)",
+              "0.003"
+            ],
+            [
+              "5",
+              "plano",
+              "nominal categorical",
+              "chi-square",
+              "< 0.001",
+              "yes",
+              "0.099 (negligible)",
+              "0.006"
+            ],
+            [
+              "6",
+              "renda_mensal_dobro",
+              "continuous numeric",
+              "Mann-Whitney",
+              "0.523",
+              "no",
+              "0.040 (negligible)",
+              "0.000"
+            ],
+            [
+              "7",
+              "renda",
+              "continuous numeric",
+              "Mann-Whitney",
+              "0.523",
+              "no",
+              "0.039 (negligible)",
+              "0.000"
+            ],
+            [
+              "8",
+              "escolaridade",
+              "ordinal categorical",
+              "chi-square",
+              "0.522",
+              "no",
+              "8.01e-04 (negligible)",
+              "9.63e-04"
+            ]
+          ]
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "alta",
+              "rotulo": "high",
+              "texto": "The target 'cancelou' has severe imbalance (ratio = 19.150; '0' vs '1')."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Consider SMOTE, applied to the training data only and inside cross-validation, for the minority class of 'cancelou'."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Use a temporal split by 'data_cadastro': train on the past and test on the future, without shuffling."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Use class_weight='balanced' (or sample weights) when training with the target 'cancelou'."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Consider undersampling the majority class of 'cancelou', if the data volume allows it."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Stratify the train/test split and cross-validation by the target 'cancelou'."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Prefer F1, PR-AUC or minority-class recall over accuracy."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Features most associated with the target 'cancelou', after multiple-comparison correction: cancelamento_confirmado, comentario, tempo_cliente."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codificacao",
+      "titulo": "Encoding recommendations",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "The recommendations consider the model family: linear models."
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Encoding decision per variable",
+          "colunas": [
+            "Variable",
+            "Type",
+            "Needs encoder",
+            "Recommended encoder",
+            "Rationale",
+            "Notes"
+          ],
+          "linhas": [
+            [
+              "id_cliente",
+              "identifier",
+              "no",
+              "drop the column",
+              "'id_cliente' identifies records and does not generalize; it stays out of the model.",
+              "—"
+            ],
+            [
+              "idade",
+              "continuous numeric",
+              "no",
+              "none (already numeric)",
+              "'idade' is already numeric; only scaling and missing values need handling.",
+              "Standardize 'idade': linear models and neural networks are sensitive to scale."
+            ],
+            [
+              "renda",
+              "continuous numeric",
+              "no",
+              "none (already numeric)",
+              "'renda' is already numeric; only scaling and missing values need handling.",
+              "Standardize 'renda': linear models and neural networks are sensitive to scale."
+            ],
+            [
+              "tempo_cliente",
+              "continuous numeric",
+              "no",
+              "none (already numeric)",
+              "'tempo_cliente' is already numeric; only scaling and missing values need handling.",
+              "Standardize 'tempo_cliente': linear models and neural networks are sensitive to scale."
+            ],
+            [
+              "plano",
+              "nominal categorical",
+              "yes",
+              "OneHotEncoder",
+              "'plano' is nominal with 3 categories (up to 10); one-hot is safe and imposes no order.",
+              "The first category of 'plano' is dropped to avoid perfect multicollinearity. New categories in 'plano' become a zero vector (or fall into infrequent) instead of raising an error."
+            ],
+            [
+              "escolaridade",
+              "ordinal categorical",
+              "yes",
+              "OrdinalEncoder (defined order)",
+              "'escolaridade' has a natural order; ordinal encoding preserves it.",
+              "Values outside the order in 'escolaridade' get code -1. The ordinal coding of 'escolaridade' assumes equal distances between levels; check that this makes sense. 'escolaridade' has 4.1% missing values; impute before encoding."
+            ],
+            [
+              "cidade",
+              "nominal categorical",
+              "yes",
+              "TargetEncoder",
+              "'cidade' is nominal with 60 categories (more than 50); target encoding avoids thousands of sparse columns.",
+              "New categories in 'cidade' get the global target mean. The TargetEncoder for 'cidade' is fitted with internal cross-fitting, which reduces target leakage in training."
+            ],
+            [
+              "pais",
+              "constant",
+              "no",
+              "drop the column",
+              "'pais' has a single value and carries no information.",
+              "—"
+            ],
+            [
+              "data_cadastro",
+              "datetime",
+              "yes",
+              "date component extraction",
+              "'data_cadastro' is a date; its components (year, month, day of week) are the useful variables.",
+              "Month and day of week of 'data_cadastro' also enter as sine and cosine, so seasonality stays continuous."
+            ],
+            [
+              "comentario",
+              "nominal categorical",
+              "yes",
+              "OneHotEncoder",
+              "'comentario' is nominal with 6 categories (up to 10); one-hot is safe and imposes no order.",
+              "The first category of 'comentario' is dropped to avoid perfect multicollinearity. New categories in 'comentario' become a zero vector (or fall into infrequent) instead of raising an error."
+            ],
+            [
+              "renda_mensal_dobro",
+              "continuous numeric",
+              "no",
+              "none (already numeric)",
+              "'renda_mensal_dobro' is already numeric; only scaling and missing values need handling.",
+              "Standardize 'renda_mensal_dobro': linear models and neural networks are sensitive to scale."
+            ],
+            [
+              "cancelamento_confirmado",
+              "binary",
+              "yes",
+              "OneHotEncoder (binary, single column)",
+              "'cancelamento_confirmado' has two categories; a single 0/1 column represents it without redundancy.",
+              "A new value in 'cancelamento_confirmado' is treated as the reference category (zero)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imputacao",
+      "titulo": "Imputation recommendations",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "titulo": "Imputation strategy per variable",
+          "colunas": [
+            "Variable",
+            "Missing",
+            "Strategy",
+            "Indicator",
+            "Rationale",
+            "Notes"
+          ],
+          "linhas": [
+            [
+              "renda",
+              "6.3%",
+              "iterative imputation (IterativeImputer)",
+              "yes",
+              "'renda' has 6.3% missing values tied to other numeric columns (likely MAR); iterative imputation models the column from the others.",
+              "Add the missingness indicator for 'renda': it keeps the fact that the value was absent. Fit the imputation of 'renda' on the training set only; the generated pipeline already does so."
+            ],
+            [
+              "escolaridade",
+              "4.1%",
+              "most frequent (SimpleImputer)",
+              "no",
+              "'escolaridade' has 4.1% missing values; the mode keeps the category within valid values.",
+              "—"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codigo",
+      "titulo": "Suggested preprocessing code",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "The file sugestao_preprocessamento.py contains the code below. Fit the preprocessor on the training data only."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "\"\"\"Preprocessing suggested by eda-auto-ds. Review before using: fit the preprocessor on the training set only.\"\"\"\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.experimental import enable_iterative_imputer  # noqa: F401\nfrom sklearn.impute import IterativeImputer, SimpleImputer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import (\n    FunctionTransformer,\n    MinMaxScaler,\n    OneHotEncoder,\n    OrdinalEncoder,\n    PowerTransformer,\n    RobustScaler,\n    StandardScaler,\n    TargetEncoder,\n)\n\nCOLUNA_ALVO = \"cancelou\"\nCOLUNAS_DESCARTADAS = [\"id_cliente\", \"pais\"]\nFAMILIA_MODELO = \"linear\"\n\n\ndef _nomes_das_componentes(coluna: str, ciclico: bool) -> list[str]:\n    nomes = [f\"{coluna}_ano\", f\"{coluna}_mes\", f\"{coluna}_dia_semana\"]\n    if ciclico:\n        nomes += [\n            f\"{coluna}_mes_seno\",\n            f\"{coluna}_mes_cosseno\",\n            f\"{coluna}_dia_semana_seno\",\n            f\"{coluna}_dia_semana_cosseno\",\n        ]\n    return nomes\n\n\ndef extrair_componentes_datetime(tabela: pd.DataFrame, ciclico: bool = False) -> pd.DataFrame:\n    \"\"\"Extracts year, month and day of week from each date column.\"\"\"\n    componentes = {}\n    for coluna in tabela.columns:\n        datas = pd.to_datetime(tabela[coluna], errors=\"coerce\")\n        nomes = _nomes_das_componentes(coluna, ciclico)\n        componentes[nomes[0]] = datas.dt.year\n        componentes[nomes[1]] = datas.dt.month\n        componentes[nomes[2]] = datas.dt.day_of_week\n        if ciclico:\n            componentes[nomes[3]] = np.sin(2 * np.pi * datas.dt.month / 12)\n            componentes[nomes[4]] = np.cos(2 * np.pi * datas.dt.month / 12)\n            componentes[nomes[5]] = np.sin(2 * np.pi * datas.dt.day_of_week / 7)\n            componentes[nomes[6]] = np.cos(2 * np.pi * datas.dt.day_of_week / 7)\n    return pd.DataFrame(componentes, index=tabela.index)\n\n\ndef nomes_componentes_datetime(transformador, nomes_entrada):\n    ciclico = transformador.kw_args[\"ciclico\"]\n    return np.array([n for c in nomes_entrada for n in _nomes_das_componentes(c, ciclico)])\n\n\ndef construir_preprocessador() -> ColumnTransformer:\n    \"\"\"Imputation and encoding recommended for each column.\"\"\"\n    return ColumnTransformer(\n        [\n            (\n                \"numericas\",\n                Pipeline(\n                    [\n                        (\"imputador\", IterativeImputer(random_state=42, max_iter=10, add_indicator=True).set_output(transform='pandas')),\n                        (\"tratamento\", ColumnTransformer([(\"tratamento_1\", MinMaxScaler(), [\"idade\"]), (\"tratamento_2\", Pipeline([(\"transformador\", FunctionTransformer(np.log, feature_names_out='one-to-one')), (\"escalonador\", RobustScaler())]), [\"renda\", \"renda_mensal_dobro\"]), (\"tratamento_3\", PowerTransformer(method='yeo-johnson'), [\"tempo_cliente\"])], remainder='passthrough')),\n                    ]\n                ),\n                [\"idade\", \"renda\", \"tempo_cliente\", \"renda_mensal_dobro\"],\n            ),\n            (\n                \"categoricas_1\",\n                Pipeline(\n                    [\n                        (\"imputador\", SimpleImputer(strategy=\"most_frequent\")),\n                        (\"codificador\", OneHotEncoder(handle_unknown=\"ignore\", drop=\"first\", sparse_output=False)),\n                    ]\n                ),\n                [\"plano\", \"comentario\"],\n            ),\n            (\n                \"categoricas_2\",\n                Pipeline(\n                    [\n                        (\"imputador\", SimpleImputer(strategy=\"most_frequent\")),\n                        (\"codificador\", OrdinalEncoder(categories=[[\"fundamental\", \"medio\", \"superior\", \"pos\"]], handle_unknown=\"use_encoded_value\", unknown_value=-1)),\n                    ]\n                ),\n                [\"escolaridade\"],\n            ),\n            (\n                \"categoricas_3\",\n                Pipeline(\n                    [\n                        (\"imputador\", SimpleImputer(strategy=\"most_frequent\")),\n                        (\"codificador\", TargetEncoder(target_type=\"auto\", smooth=\"auto\", cv=5, random_state=42)),\n                    ]\n                ),\n                [\"cidade\"],\n            ),\n            (\n                \"categoricas_4\",\n                Pipeline(\n                    [\n                        (\"imputador\", SimpleImputer(strategy=\"most_frequent\")),\n                        (\"codificador\", OneHotEncoder(drop=\"if_binary\", handle_unknown=\"ignore\", sparse_output=False)),\n                    ]\n                ),\n                [\"cancelamento_confirmado\"],\n            ),\n            (\n                \"datas_1\",\n                Pipeline(\n                    [\n                        (\"extrator\", FunctionTransformer(extrair_componentes_datetime, kw_args={'ciclico': True}, feature_names_out=nomes_componentes_datetime)),\n                        (\"imputador\", SimpleImputer(strategy=\"median\")),\n                        (\"escalonador\", StandardScaler()),\n                    ]\n                ),\n                [\"data_cadastro\"],\n            ),\n        ],\n        remainder=\"drop\",\n    )\n\n\ndef construir_pipeline(modelo) -> Pipeline:\n    \"\"\"Chains the preprocessor and the given model.\"\"\"\n    return Pipeline([(\"preprocessamento\", construir_preprocessador()), (\"modelo\", modelo)])\n"
+        }
+      ]
+    }
+  ]
+}

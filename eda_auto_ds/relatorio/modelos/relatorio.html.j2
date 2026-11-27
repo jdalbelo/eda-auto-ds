@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="{{ documento.idioma }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ documento.titulo }}</title>
+<style>
+:root {
+  --fundo: #f6f7f9; --cartao: #ffffff; --texto: #1f2933; --suave: #5f6b7a;
+  --borda: #dde2e8; --destaque: #1f6feb; --alta: #c0392b; --media: #d68910; --baixa: #7f8c8d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texto);
+  background: var(--fundo); line-height: 1.5; display: flex; }
+nav { position: sticky; top: 0; align-self: flex-start; height: 100vh; width: 260px; flex-shrink: 0;
+  overflow-y: auto; padding: 24px 16px; background: var(--cartao); border-right: 1px solid var(--borda); }
+nav h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--suave); margin: 0 0 12px; }
+nav a { display: block; padding: 6px 10px; border-radius: 6px; color: var(--texto); text-decoration: none; font-size: 0.92rem; }
+nav a:hover { background: var(--fundo); color: var(--destaque); }
+main { flex: 1; min-width: 0; max-width: 1180px; padding: 32px 40px 80px; }
+header h1 { margin: 0 0 4px; font-size: 1.9rem; }
+header p { margin: 0; color: var(--suave); }
+section { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 8px 28px 24px; margin-top: 28px; }
+section h2 { font-size: 1.35rem; border-bottom: 1px solid var(--borda); padding-bottom: 8px; }
+.tabela-rolagem { overflow-x: auto; margin: 4px 0 20px; }
+.titulo-tabela { font-weight: 600; margin: 18px 0 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+th { background: var(--fundo); cursor: pointer; user-select: none; white-space: nowrap; }
+th:hover { color: var(--destaque); }
+th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 0.7em; }
+th[aria-sort="descending"]::after { content: " \25BC"; font-size: 0.7em; }
+tbody tr:hover { background: #f1f5fb; }
+ul.achados { list-style: none; padding: 0; margin: 14px 0; }
+ul.achados li { padding: 8px 12px; margin-bottom: 6px; border-left: 4px solid var(--baixa); background: var(--fundo); border-radius: 0 6px 6px 0; }
+ul.achados li.alta { border-color: var(--alta); }
+ul.achados li.media { border-color: var(--media); }
+.selo { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #fff;
+  padding: 1px 8px; border-radius: 10px; margin-right: 8px; background: var(--baixa); }
+.selo.alta { background: var(--alta); }
+.selo.media { background: var(--media); }
+figure { margin: 16px 0; text-align: center; }
+figure img { max-width: 100%; height: auto; border: 1px solid var(--borda); border-radius: 8px; background: #fff; }
+figcaption { font-size: 0.82rem; color: var(--suave); margin-top: 4px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; }
+@media (max-width: 900px) { body { display: block; } nav { position: static; height: auto; width: auto; } main { padding: 20px; } }
+</style>
+</head>
+<body>
+<nav>
+  <h2>{{ rotulo_indice }}</h2>
+  {% for item in documento.indice %}<a href="#{{ item.id }}">{{ item.titulo }}</a>
+  {% endfor %}
+</nav>
+<main>
+<header>
+  <h1>{{ documento.titulo }}</h1>
+  <p>{{ documento.gerado_em }} &middot; {{ documento.origem }}</p>
+</header>
+{% for secao in documento.secoes %}
+<section id="{{ secao.id }}">
+  <h2>{{ secao.titulo }}</h2>
+  {% for bloco in secao.blocos %}
+    {% if bloco.tipo == "paragrafo" %}
+      <p>{{ bloco.texto }}</p>
+    {% elif bloco.tipo == "lista" %}
+      {% if bloco.ordenada %}<ol>{% else %}<ul>{% endif %}
+      {% for item in bloco["itens"] %}<li>{{ item }}</li>{% endfor %}
+      {% if bloco.ordenada %}</ol>{% else %}</ul>{% endif %}
+    {% elif bloco.tipo == "tabela" %}
+      <div class="titulo-tabela">{{ bloco.titulo }}</div>
+      <div class="tabela-rolagem">
+      <table class="ordenavel">
+        <thead><tr>{% for coluna in bloco.colunas %}<th scope="col" tabindex="0">{{ coluna }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for linha in bloco.linhas %}<tr>{% for celula in linha %}<td>{{ celula }}</td>{% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% elif bloco.tipo == "achados" %}
+      <ul class="achados">
+      {% for item in bloco["itens"] %}
+        <li class="{{ item.severidade }}"><span class="selo {{ item.severidade }}">{{ item.rotulo }}</span>{{ item.texto }}</li>
+      {% endfor %}
+      </ul>
+    {% elif bloco.tipo == "imagem" %}
+      <figure>
+        <img alt="{{ bloco.titulo }}" src="data:image/png;base64,{{ bloco.dados }}">
+        <figcaption>{{ bloco.titulo }}</figcaption>
+      </figure>
+    {% elif bloco.tipo == "codigo" %}
+      <pre><code>{{ bloco.texto }}</code></pre>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endfor %}
+</main>
+<script>
+(function () {
+  function valorDaCelula(celula) {
+    var texto = celula.textContent.trim().replace(/%$/, "");
+    var normalizado = texto.indexOf(",") > -1 ? texto.replace(/\./g, "").replace(",", ".") : texto;
+    var numero = parseFloat(normalizado);
+    return isNaN(numero) ? texto.toLowerCase() : numero;
+  }
+  function ordenar(tabela, indice, crescente) {
+    var corpo = tabela.tBodies[0];
+    var linhas = Array.prototype.slice.call(corpo.rows);
+    linhas.sort(function (a, b) {
+      var x = valorDaCelula(a.cells[indice]), y = valorDaCelula(b.cells[indice]);
+      if (typeof x === typeof y) { return (x < y ? -1 : x > y ? 1 : 0) * (crescente ? 1 : -1); }
+      return typeof x === "number" ? -1 : 1;
+    });
+    linhas.forEach(function (linha) { corpo.appendChild(linha); });
+  }
+  document.querySelectorAll("table.ordenavel").forEach(function (tabela) {
+    tabela.querySelectorAll("th").forEach(function (cabecalho, indice) {
+      function alternar() {
+        var crescente = cabecalho.getAttribute("aria-sort") !== "ascending";
+        tabela.querySelectorAll("th").forEach(function (outro) { outro.removeAttribute("aria-sort"); });
+        cabecalho.setAttribute("aria-sort", crescente ? "ascending" : "descending");
+        ordenar(tabela, indice, crescente);
+      }
+      cabecalho.addEventListener("click", alternar);
+      cabecalho.addEventListener("keydown", function (evento) { if (evento.key === "Enter") { alternar(); } });
+    });
+  });
+})();
+</script>
+</body>
+</html>

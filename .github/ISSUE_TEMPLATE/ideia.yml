@@ -1,0 +1,17 @@
+name: Sugerir uma melhoria / Feature request
+description: Uma análise, regra de codificação ou formato que faria falta
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema você quer resolver
+      description: Conte o contexto (tipo de dado, modelo, o que hoje precisa fazer à mão).
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Como você imagina a solução
+    validations:
+      required: false

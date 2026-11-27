@@ -1,0 +1,2150 @@
+{
+  "titulo": "Exploratory Data Analysis Report",
+  "idioma": "en",
+  "gerado_em": "Generated on 2026-11-25 16:07",
+  "origem": "/home/claude/eda-auto-ds/exemplos/dados/iris.csv",
+  "alvo": "especie",
+  "tarefa": "multiclasse",
+  "tarefa_inferida": true,
+  "configuracao": {
+    "idioma": "en",
+    "nivel_significancia": 0.05,
+    "metodo_correcao": "fdr_bh",
+    "semente_aleatoria": 42,
+    "familia_modelo": "auto",
+    "limite_cardinalidade_baixa": 10,
+    "limite_cardinalidade_media": 50,
+    "limite_categoria_rara": 0.01,
+    "limite_quase_constante": 0.99,
+    "limite_correlacao_alta": 0.9,
+    "limite_vif": 10.0,
+    "limite_discreta": 20,
+    "limite_linhas_amostragem": 100000,
+    "limite_linhas_testes_caros": 20000,
+    "usar_isolation_forest": false,
+    "ordens_ordinais": {},
+    "tipos_manuais": {}
+  },
+  "resultados": {
+    "dimensoes": {
+      "linhas": 150,
+      "colunas": 5,
+      "memoria_mb": 0.007382
+    },
+    "amostragem": {
+      "aplicada": false,
+      "linhas_originais": 150,
+      "linhas_analisadas": 150
+    },
+    "tipos": {
+      "sepal_length": "numerica_continua",
+      "sepal_width": "numerica_continua",
+      "petal_length": "numerica_continua",
+      "petal_width": "numerica_continua",
+      "especie": "categorica_nominal"
+    },
+    "qualidade": {
+      "dimensoes": {
+        "linhas": 150,
+        "colunas": 5,
+        "memoria_mb": 0.007382
+      },
+      "duplicatas": {
+        "linhas_duplicadas": 1,
+        "percentual_linhas_duplicadas": 0.6666666666666666,
+        "colunas_duplicadas": []
+      },
+      "inconsistencias": {},
+      "problematicas": {
+        "constantes": [],
+        "quase_constantes": [],
+        "alta_cardinalidade": [],
+        "identificadores": []
+      },
+      "ausentes": {
+        "total_celulas_ausentes": 0,
+        "por_coluna": {},
+        "linhas_com_ausentes": 0,
+        "percentual_linhas_com_ausentes": 0.0,
+        "maximo_ausentes_por_linha": 0,
+        "mcar": {
+          "aplicavel": false,
+          "motivo": "sem_ausentes"
+        },
+        "mecanismo": {}
+      },
+      "leakage": []
+    },
+    "univariada": {
+      "numericas": {
+        "sepal_length": {
+          "descricao": {
+            "n": 150,
+            "media": 5.843333333333334,
+            "mediana": 5.8,
+            "moda": 5.0,
+            "desvio_padrao": 0.828066127977863,
+            "variancia": 0.6856935123042507,
+            "minimo": 4.3,
+            "q1": 5.1,
+            "q3": 6.4,
+            "maximo": 7.9,
+            "iqr": 1.3000000000000007,
+            "assimetria": 0.3149109566369741,
+            "curtose": -0.5520640413156371,
+            "coeficiente_variacao": 0.14171125977944032,
+            "zeros": 0,
+            "negativos": 0
+          },
+          "normalidade": {
+            "aplicavel": true,
+            "n": 150,
+            "teste_principal": "shapiro_wilk",
+            "normal": false,
+            "amostra_pequena": false,
+            "amostra_grande": false,
+            "testes": {
+              "shapiro_wilk": {
+                "estatistica": 0.9760902722402781,
+                "p_valor": 0.010181161175630216,
+                "rejeita_normalidade": true
+              },
+              "dagostino_pearson": {
+                "estatistica": 5.735584236235733,
+                "p_valor": 0.05682424941067306,
+                "rejeita_normalidade": false
+              },
+              "anderson_darling": {
+                "estatistica": 0.8891994860133821,
+                "p_valor": 0.022510514879753977,
+                "rejeita_normalidade": true
+              },
+              "lilliefors": {
+                "estatistica": 0.08865361377316228,
+                "p_valor": 0.010290764353487069,
+                "rejeita_normalidade": true
+              }
+            }
+          },
+          "outliers": {
+            "iqr": {
+              "limite_inferior": 3.1499999999999986,
+              "limite_superior": 8.350000000000001,
+              "quantidade": 0,
+              "proporcao": 0.0
+            },
+            "mad": {
+              "quantidade": 0,
+              "proporcao": 0.0,
+              "mad_zero": false
+            },
+            "extremos": 0,
+            "isolation_forest": null,
+            "recomendacao": "nenhum"
+          },
+          "transformacao": {
+            "transformacao": "nenhuma",
+            "assimetria_antes": 0.3149109566369729,
+            "assimetria_depois": 0.3149109566369729,
+            "curtose_antes": -0.5520640413156395,
+            "curtose_depois": -0.5520640413156395
+          },
+          "escala": {
+            "escala": "MinMaxScaler",
+            "motivo": "minmax"
+          }
+        },
+        "sepal_width": {
+          "descricao": {
+            "n": 150,
+            "media": 3.0573333333333337,
+            "mediana": 3.0,
+            "moda": 3.0,
+            "desvio_padrao": 0.4358662849366982,
+            "variancia": 0.189979418344519,
+            "minimo": 2.0,
+            "q1": 2.8,
+            "q3": 3.3,
+            "maximo": 4.4,
+            "iqr": 0.5,
+            "assimetria": 0.31896566471360166,
+            "curtose": 0.2282490424681916,
+            "coeficiente_variacao": 0.14256420135304126,
+            "zeros": 0,
+            "negativos": 0
+          },
+          "normalidade": {
+            "aplicavel": true,
+            "n": 150,
+            "teste_principal": "shapiro_wilk",
+            "normal": true,
+            "amostra_pequena": false,
+            "amostra_grande": false,
+            "testes": {
+              "shapiro_wilk": {
+                "estatistica": 0.9849178694782401,
+                "p_valor": 0.10115426843588582,
+                "rejeita_normalidade": false
+              },
+              "dagostino_pearson": {
+                "estatistica": 3.1238322481520377,
+                "p_valor": 0.2097338099298262,
+                "rejeita_normalidade": false
+              },
+              "anderson_darling": {
+                "estatistica": 0.907955047114541,
+                "p_valor": 0.020226513622600077,
+                "rejeita_normalidade": true
+              },
+              "lilliefors": {
+                "estatistica": 0.10565879047721255,
+                "p_valor": 0.0009999999999998899,
+                "rejeita_normalidade": true
+              }
+            }
+          },
+          "outliers": {
+            "iqr": {
+              "limite_inferior": 2.05,
+              "limite_superior": 4.05,
+              "quantidade": 4,
+              "proporcao": 0.02666666666666667
+            },
+            "mad": {
+              "quantidade": 0,
+              "proporcao": 0.0,
+              "mad_zero": false
+            },
+            "extremos": 0,
+            "isolation_forest": null,
+            "recomendacao": "winsorizar"
+          },
+          "transformacao": {
+            "transformacao": "nenhuma",
+            "assimetria_antes": 0.3189656647135998,
+            "assimetria_depois": 0.3189656647135998,
+            "curtose_antes": 0.2282490424681929,
+            "curtose_depois": 0.2282490424681929
+          },
+          "escala": {
+            "escala": "RobustScaler",
+            "motivo": "robusta"
+          }
+        },
+        "petal_length": {
+          "descricao": {
+            "n": 150,
+            "media": 3.7580000000000005,
+            "mediana": 4.35,
+            "moda": 1.4,
+            "desvio_padrao": 1.7652982332594662,
+            "variancia": 3.116277852348993,
+            "minimo": 1.0,
+            "q1": 1.6,
+            "q3": 5.1,
+            "maximo": 6.9,
+            "iqr": 3.4999999999999996,
+            "assimetria": -0.2748841797510113,
+            "curtose": -1.402103415521753,
+            "coeficiente_variacao": 0.4697440748428595,
+            "zeros": 0,
+            "negativos": 0
+          },
+          "normalidade": {
+            "aplicavel": true,
+            "n": 150,
+            "teste_principal": "shapiro_wilk",
+            "normal": false,
+            "amostra_pequena": false,
+            "amostra_grande": false,
+            "testes": {
+              "shapiro_wilk": {
+                "estatistica": 0.8762680553101939,
+                "p_valor": 7.412263006369754e-10,
+                "rejeita_normalidade": true
+              },
+              "dagostino_pearson": {
+                "estatistica": 221.68729405585384,
+                "p_valor": 7.264667501338673e-49,
+                "rejeita_normalidade": true
+              },
+              "anderson_darling": {
+                "estatistica": 7.678545519826741,
+                "p_valor": 8.087374951486025e-19,
+                "rejeita_normalidade": true
+              },
+              "lilliefors": {
+                "estatistica": 0.19815409613999851,
+                "p_valor": 0.0009999999999998899,
+                "rejeita_normalidade": true
+              }
+            }
+          },
+          "outliers": {
+            "iqr": {
+              "limite_inferior": -3.649999999999999,
+              "limite_superior": 10.349999999999998,
+              "quantidade": 0,
+              "proporcao": 0.0
+            },
+            "mad": {
+              "quantidade": 0,
+              "proporcao": 0.0,
+              "mad_zero": false
+            },
+            "extremos": 0,
+            "isolation_forest": null,
+            "recomendacao": "nenhum"
+          },
+          "transformacao": {
+            "transformacao": "nenhuma",
+            "assimetria_antes": -0.2748841797510128,
+            "assimetria_depois": -0.2748841797510128,
+            "curtose_antes": -1.4021034155217516,
+            "curtose_depois": -1.4021034155217516
+          },
+          "escala": {
+            "escala": "MinMaxScaler",
+            "motivo": "minmax"
+          }
+        },
+        "petal_width": {
+          "descricao": {
+            "n": 150,
+            "media": 1.1993333333333336,
+            "mediana": 1.3,
+            "moda": 0.2,
+            "desvio_padrao": 0.7622376689603465,
+            "variancia": 0.5810062639821029,
+            "minimo": 0.1,
+            "q1": 0.3,
+            "q3": 1.8,
+            "maximo": 2.5,
+            "iqr": 1.5,
+            "assimetria": -0.10296674764897995,
+            "curtose": -1.3406039966126455,
+            "coeficiente_variacao": 0.6355511414344188,
+            "zeros": 0,
+            "negativos": 0
+          },
+          "normalidade": {
+            "aplicavel": true,
+            "n": 150,
+            "teste_principal": "shapiro_wilk",
+            "normal": false,
+            "amostra_pequena": false,
+            "amostra_grande": false,
+            "testes": {
+              "shapiro_wilk": {
+                "estatistica": 0.9018349379959362,
+                "p_valor": 1.680465167139728e-08,
+                "rejeita_normalidade": true
+              },
+              "dagostino_pearson": {
+                "estatistica": 137.55596543193636,
+                "p_valor": 1.3492785927138362e-30,
+                "rejeita_normalidade": true
+              },
+              "anderson_darling": {
+                "estatistica": 5.105662035416998,
+                "p_valor": 1.124861142884566e-12,
+                "rejeita_normalidade": true
+              },
+              "lilliefors": {
+                "estatistica": 0.17283424907904044,
+                "p_valor": 0.0009999999999998899,
+                "rejeita_normalidade": true
+              }
+            }
+          },
+          "outliers": {
+            "iqr": {
+              "limite_inferior": -1.95,
+              "limite_superior": 4.05,
+              "quantidade": 0,
+              "proporcao": 0.0
+            },
+            "mad": {
+              "quantidade": 0,
+              "proporcao": 0.0,
+              "mad_zero": false
+            },
+            "extremos": 0,
+            "isolation_forest": null,
+            "recomendacao": "nenhum"
+          },
+          "transformacao": {
+            "transformacao": "nenhuma",
+            "assimetria_antes": -0.1029667476489812,
+            "assimetria_depois": -0.1029667476489812,
+            "curtose_antes": -1.340603996612645,
+            "curtose_depois": -1.340603996612645
+          },
+          "escala": {
+            "escala": "MinMaxScaler",
+            "motivo": "minmax"
+          }
+        }
+      },
+      "categoricas": {
+        "especie": {
+          "n": 150,
+          "categorias": 3,
+          "frequencias": [
+            {
+              "categoria": "setosa",
+              "quantidade": 50,
+              "proporcao": 0.3333333333333333
+            },
+            {
+              "categoria": "versicolor",
+              "quantidade": 50,
+              "proporcao": 0.3333333333333333
+            },
+            {
+              "categoria": "virginica",
+              "quantidade": 50,
+              "proporcao": 0.3333333333333333
+            }
+          ],
+          "entropia": 1.584962500721156,
+          "entropia_normalizada": 1.0,
+          "dominante": {
+            "categoria": "setosa",
+            "proporcao": 0.3333333333333333
+          },
+          "raras": [],
+          "proporcao_linhas_raras": 0.0,
+          "sugerir_agrupamento": false
+        }
+      },
+      "datetime": {},
+      "estacionariedade": {}
+    },
+    "bivariada": {
+      "correlacoes": {
+        "aplicavel": true,
+        "colunas": [
+          "sepal_length",
+          "sepal_width",
+          "petal_length",
+          "petal_width"
+        ],
+        "pares": [
+          {
+            "coluna_a": "sepal_length",
+            "coluna_b": "sepal_width",
+            "n": 150,
+            "pearson": {
+              "coeficiente": -0.11756978413300204,
+              "p_valor": 0.1518982607114476,
+              "p_valor_ajustado": 0.1518982607114476,
+              "magnitude": "pequeno"
+            },
+            "spearman": {
+              "coeficiente": -0.166777658283235,
+              "p_valor": 0.04136799424884589,
+              "p_valor_ajustado": 0.04136799424884589,
+              "magnitude": "pequeno"
+            },
+            "kendall": {
+              "coeficiente": -0.0769967881165167,
+              "p_valor": 0.18292101506854785,
+              "p_valor_ajustado": 0.18292101506854785,
+              "magnitude": "desprezivel"
+            }
+          },
+          {
+            "coluna_a": "sepal_length",
+            "coluna_b": "petal_length",
+            "n": 150,
+            "pearson": {
+              "coeficiente": 0.8717537758865831,
+              "p_valor": 1.0386674194498771e-47,
+              "p_valor_ajustado": 3.1160022583496316e-47,
+              "magnitude": "grande"
+            },
+            "spearman": {
+              "coeficiente": 0.881898126434986,
+              "p_valor": 3.4430872780469533e-50,
+              "p_valor_ajustado": 1.032926183414086e-49,
+              "magnitude": "grande"
+            },
+            "kendall": {
+              "coeficiente": 0.7185159275387326,
+              "p_valor": 1.1691259442824266e-36,
+              "p_valor_ajustado": 3.50737783284728e-36,
+              "magnitude": "grande"
+            }
+          },
+          {
+            "coluna_a": "sepal_length",
+            "coluna_b": "petal_width",
+            "n": 150,
+            "pearson": {
+              "coeficiente": 0.8179411262715754,
+              "p_valor": 2.325498079793356e-37,
+              "p_valor_ajustado": 4.650996159586712e-37,
+              "magnitude": "grande"
+            },
+            "spearman": {
+              "coeficiente": 0.8342887759080051,
+              "p_valor": 4.189446677390443e-40,
+              "p_valor_ajustado": 8.378893354780885e-40,
+              "magnitude": "grande"
+            },
+            "kendall": {
+              "coeficiente": 0.6553085576776535,
+              "p_valor": 8.801486041595973e-30,
+              "p_valor_ajustado": 1.7602972083191945e-29,
+              "magnitude": "grande"
+            }
+          },
+          {
+            "coluna_a": "sepal_width",
+            "coluna_b": "petal_length",
+            "n": 150,
+            "pearson": {
+              "coeficiente": -0.4284401043305397,
+              "p_valor": 4.51331426727309e-08,
+              "p_valor_ajustado": 6.769971400909635e-08,
+              "magnitude": "medio"
+            },
+            "spearman": {
+              "coeficiente": -0.30963508601557777,
+              "p_valor": 0.00011539383750561867,
+              "p_valor_ajustado": 0.00017309075625842802,
+              "magnitude": "medio"
+            },
+            "kendall": {
+              "coeficiente": -0.1859944227944418,
+              "p_valor": 0.0012832678019005274,
+              "p_valor_ajustado": 0.0019249017028507912,
+              "magnitude": "pequeno"
+            }
+          },
+          {
+            "coluna_a": "sepal_width",
+            "coluna_b": "petal_width",
+            "n": 150,
+            "pearson": {
+              "coeficiente": -0.3661259325364391,
+              "p_valor": 4.073228513246248e-06,
+              "p_valor_ajustado": 4.887874215895498e-06,
+              "magnitude": "medio"
+            },
+            "spearman": {
+              "coeficiente": -0.2890317486605841,
+              "p_valor": 0.00033429810586273396,
+              "p_valor_ajustado": 0.00040115772703528074,
+              "magnitude": "pequeno"
+            },
+            "kendall": {
+              "coeficiente": -0.15712566386901783,
+              "p_valor": 0.0075180131172728525,
+              "p_valor_ajustado": 0.009021615740727422,
+              "magnitude": "pequeno"
+            }
+          },
+          {
+            "coluna_a": "petal_length",
+            "coluna_b": "petal_width",
+            "n": 150,
+            "pearson": {
+              "coeficiente": 0.9628654314027961,
+              "p_valor": 4.675003907328585e-86,
+              "p_valor_ajustado": 2.8050023443971516e-85,
+              "magnitude": "grande"
+            },
+            "spearman": {
+              "coeficiente": 0.9376668235763412,
+              "p_valor": 8.156596854126651e-70,
+              "p_valor_ajustado": 4.893958112475991e-69,
+              "magnitude": "grande"
+            },
+            "kendall": {
+              "coeficiente": 0.8068906859884751,
+              "p_valor": 2.4434463945331443e-44,
+              "p_valor_ajustado": 1.4660678367198867e-43,
+              "magnitude": "grande"
+            }
+          }
+        ],
+        "matriz_pearson": {
+          "colunas": [
+            "sepal_length",
+            "sepal_width",
+            "petal_length",
+            "petal_width"
+          ],
+          "valores": [
+            [
+              1.0,
+              -0.11757,
+              0.871754,
+              0.817941
+            ],
+            [
+              -0.11757,
+              1.0,
+              -0.42844,
+              -0.366126
+            ],
+            [
+              0.871754,
+              -0.42844,
+              1.0,
+              0.962865
+            ],
+            [
+              0.817941,
+              -0.366126,
+              0.962865,
+              1.0
+            ]
+          ]
+        },
+        "matriz_spearman": {
+          "colunas": [
+            "sepal_length",
+            "sepal_width",
+            "petal_length",
+            "petal_width"
+          ],
+          "valores": [
+            [
+              1.0,
+              -0.166778,
+              0.881898,
+              0.834289
+            ],
+            [
+              -0.166778,
+              1.0,
+              -0.309635,
+              -0.289032
+            ],
+            [
+              0.881898,
+              -0.309635,
+              1.0,
+              0.937667
+            ],
+            [
+              0.834289,
+              -0.289032,
+              0.937667,
+              1.0
+            ]
+          ]
+        },
+        "pares_muito_correlacionados": [
+          {
+            "coluna_a": "petal_length",
+            "coluna_b": "petal_width",
+            "pearson": 0.9628654314027961,
+            "spearman": 0.9376668235763412
+          }
+        ]
+      },
+      "multicolinearidade": {
+        "aplicavel": true,
+        "vif": {
+          "sepal_length": 7.072722013939539,
+          "sepal_width": 2.100871676124253,
+          "petal_length": 31.26149777492164,
+          "petal_width": 16.090175419908462
+        },
+        "colunas_vif_alto": [
+          "petal_length",
+          "petal_width"
+        ],
+        "numero_condicao": 11.869677852761582,
+        "limite_vif": 10.0
+      },
+      "grupos": {
+        "aplicavel": true,
+        "comparacoes": [
+          {
+            "numerica": "sepal_length",
+            "categorica": "especie",
+            "aplicavel": true,
+            "grupos": 3,
+            "n": 150,
+            "menor_grupo": 50,
+            "normalidade_por_grupo": {
+              "setosa": true,
+              "versicolor": true,
+              "virginica": true
+            },
+            "todos_normais": true,
+            "homogeneidade": {
+              "teste": "levene",
+              "estatistica": 7.381091747801267,
+              "p_valor": 0.0008817887814641538,
+              "homogeneas": false
+            },
+            "aviso_n": null,
+            "teste": "welch_anova",
+            "criterio": "normal_heterogeneo",
+            "estatistica": 138.90828526893796,
+            "p_valor": 1.5050589627451772e-28,
+            "tamanho_efeito": 0.6187057307384857,
+            "tipo_efeito": "eta_quadrado",
+            "magnitude": "grande",
+            "forca": 0.7865784962344735,
+            "significativo": true,
+            "p_valor_ajustado": 2.0067452836602362e-28
+          },
+          {
+            "numerica": "sepal_width",
+            "categorica": "especie",
+            "aplicavel": true,
+            "grupos": 3,
+            "n": 150,
+            "menor_grupo": 50,
+            "normalidade_por_grupo": {
+              "setosa": true,
+              "versicolor": true,
+              "virginica": true
+            },
+            "todos_normais": true,
+            "homogeneidade": {
+              "teste": "levene",
+              "estatistica": 0.6006218158611861,
+              "p_valor": 0.5498108079674341,
+              "homogeneas": true
+            },
+            "aviso_n": null,
+            "teste": "anova",
+            "criterio": "normal_homogeneo",
+            "estatistica": 49.160040089612075,
+            "p_valor": 4.492017133309084e-17,
+            "tamanho_efeito": 0.40078284707633405,
+            "tipo_efeito": "eta_quadrado",
+            "magnitude": "grande",
+            "forca": 0.6330741244722723,
+            "significativo": true,
+            "p_valor_ajustado": 4.492017133309084e-17
+          },
+          {
+            "numerica": "petal_length",
+            "categorica": "especie",
+            "aplicavel": true,
+            "grupos": 3,
+            "n": 150,
+            "menor_grupo": 50,
+            "normalidade_por_grupo": {
+              "setosa": true,
+              "versicolor": true,
+              "virginica": true
+            },
+            "todos_normais": true,
+            "homogeneidade": {
+              "teste": "levene",
+              "estatistica": 20.683542882162126,
+              "p_valor": 1.2160606042682606e-08,
+              "homogeneas": false
+            },
+            "aviso_n": null,
+            "teste": "welch_anova",
+            "criterio": "normal_heterogeneo",
+            "estatistica": 1828.0919450856877,
+            "p_valor": 2.6933273587151527e-66,
+            "tamanho_efeito": 0.941371719057368,
+            "tipo_efeito": "eta_quadrado",
+            "magnitude": "grande",
+            "forca": 0.9702431236846608,
+            "significativo": true,
+            "p_valor_ajustado": 1.077330943486061e-65
+          },
+          {
+            "numerica": "petal_width",
+            "categorica": "especie",
+            "aplicavel": true,
+            "grupos": 3,
+            "n": 150,
+            "menor_grupo": 50,
+            "normalidade_por_grupo": {
+              "setosa": false,
+              "versicolor": false,
+              "virginica": true
+            },
+            "todos_normais": false,
+            "homogeneidade": {
+              "teste": "brown_forsythe",
+              "estatistica": 19.892438674871457,
+              "p_valor": 2.260519740405842e-08,
+              "homogeneas": false
+            },
+            "aviso_n": null,
+            "teste": "kruskal",
+            "criterio": "nao_normal",
+            "estatistica": 131.18537974024488,
+            "p_valor": 3.261795552421968e-29,
+            "tamanho_efeito": 0.8788121070764958,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "grande",
+            "forca": 0.9374497890961925,
+            "significativo": true,
+            "p_valor_ajustado": 6.523591104843937e-29
+          }
+        ]
+      }
+    },
+    "analise_alvo": {
+      "classes": {
+        "classes": [
+          {
+            "classe": "setosa",
+            "quantidade": 50,
+            "proporcao": 0.3333333333333333
+          },
+          {
+            "classe": "versicolor",
+            "quantidade": 50,
+            "proporcao": 0.3333333333333333
+          },
+          {
+            "classe": "virginica",
+            "quantidade": 50,
+            "proporcao": 0.3333333333333333
+          }
+        ],
+        "razao_desbalanceamento": 1.0,
+        "entropia": 1.584962500721156,
+        "entropia_normalizada": 1.0,
+        "nivel": "balanceado",
+        "maioria": "setosa",
+        "minoria": "virginica",
+        "quantidade_minoria": 50,
+        "recomendacoes": []
+      },
+      "ranking": {
+        "aplicavel": true,
+        "ranking": [
+          {
+            "coluna": "petal_length",
+            "tipo": "numerica_continua",
+            "familia": "grupos",
+            "eixos": [
+              "petal_length",
+              "especie"
+            ],
+            "teste": "welch_anova",
+            "p_valor": 2.6933273587151527e-66,
+            "tamanho_efeito": 0.941371719057368,
+            "tipo_efeito": "eta_quadrado",
+            "magnitude": "grande",
+            "forca": 0.9702431236846608,
+            "n": 150,
+            "aviso_n": null,
+            "informacao_mutua": 0.9925730881120935,
+            "bruto": {
+              "aplicavel": true,
+              "grupos": 3,
+              "n": 150,
+              "menor_grupo": 50,
+              "normalidade_por_grupo": {
+                "setosa": true,
+                "versicolor": true,
+                "virginica": true
+              },
+              "todos_normais": true,
+              "homogeneidade": {
+                "teste": "levene",
+                "estatistica": 20.683542882162126,
+                "p_valor": 1.2160606042682606e-08,
+                "homogeneas": false
+              },
+              "aviso_n": null,
+              "teste": "welch_anova",
+              "criterio": "normal_heterogeneo",
+              "estatistica": 1828.0919450856877,
+              "p_valor": 2.6933273587151527e-66,
+              "tamanho_efeito": 0.941371719057368,
+              "tipo_efeito": "eta_quadrado",
+              "magnitude": "grande",
+              "forca": 0.9702431236846608,
+              "significativo": true,
+              "p_valor_ajustado": 1.077330943486061e-65
+            },
+            "p_valor_ajustado": 1.077330943486061e-65,
+            "significativo": true,
+            "posicao": 1
+          },
+          {
+            "coluna": "petal_width",
+            "tipo": "numerica_continua",
+            "familia": "grupos",
+            "eixos": [
+              "petal_width",
+              "especie"
+            ],
+            "teste": "kruskal",
+            "p_valor": 3.261795552421968e-29,
+            "tamanho_efeito": 0.8788121070764958,
+            "tipo_efeito": "eta_quadrado_h",
+            "magnitude": "grande",
+            "forca": 0.9374497890961925,
+            "n": 150,
+            "aviso_n": null,
+            "informacao_mutua": 0.9856425060576723,
+            "bruto": {
+              "aplicavel": true,
+              "grupos": 3,
+              "n": 150,
+              "menor_grupo": 50,
+              "normalidade_por_grupo": {
+                "setosa": false,
+                "versicolor": false,
+                "virginica": true
+              },
+              "todos_normais": false,
+              "homogeneidade": {
+                "teste": "brown_forsythe",
+                "estatistica": 19.892438674871457,
+                "p_valor": 2.260519740405842e-08,
+                "homogeneas": false
+              },
+              "aviso_n": null,
+              "teste": "kruskal",
+              "criterio": "nao_normal",
+              "estatistica": 131.18537974024488,
+              "p_valor": 3.261795552421968e-29,
+              "tamanho_efeito": 0.8788121070764958,
+              "tipo_efeito": "eta_quadrado_h",
+              "magnitude": "grande",
+              "forca": 0.9374497890961925,
+              "significativo": true,
+              "p_valor_ajustado": 6.523591104843937e-29
+            },
+            "p_valor_ajustado": 6.523591104843937e-29,
+            "significativo": true,
+            "posicao": 2
+          },
+          {
+            "coluna": "sepal_length",
+            "tipo": "numerica_continua",
+            "familia": "grupos",
+            "eixos": [
+              "sepal_length",
+              "especie"
+            ],
+            "teste": "welch_anova",
+            "p_valor": 1.5050589627451772e-28,
+            "tamanho_efeito": 0.6187057307384857,
+            "tipo_efeito": "eta_quadrado",
+            "magnitude": "grande",
+            "forca": 0.7865784962344735,
+            "n": 150,
+            "aviso_n": null,
+            "informacao_mutua": 0.5113651047986985,
+            "bruto": {
+              "aplicavel": true,
+              "grupos": 3,
+              "n": 150,
+              "menor_grupo": 50,
+              "normalidade_por_grupo": {
+                "setosa": true,
+                "versicolor": true,
+                "virginica": true
+              },
+              "todos_normais": true,
+              "homogeneidade": {
+                "teste": "levene",
+                "estatistica": 7.381091747801267,
+                "p_valor": 0.0008817887814641538,
+                "homogeneas": false
+              },
+              "aviso_n": null,
+              "teste": "welch_anova",
+              "criterio": "normal_heterogeneo",
+              "estatistica": 138.90828526893796,
+              "p_valor": 1.5050589627451772e-28,
+              "tamanho_efeito": 0.6187057307384857,
+              "tipo_efeito": "eta_quadrado",
+              "magnitude": "grande",
+              "forca": 0.7865784962344735,
+              "significativo": true,
+              "p_valor_ajustado": 2.0067452836602362e-28
+            },
+            "p_valor_ajustado": 2.0067452836602362e-28,
+            "significativo": true,
+            "posicao": 3
+          },
+          {
+            "coluna": "sepal_width",
+            "tipo": "numerica_continua",
+            "familia": "grupos",
+            "eixos": [
+              "sepal_width",
+              "especie"
+            ],
+            "teste": "anova",
+            "p_valor": 4.492017133309084e-17,
+            "tamanho_efeito": 0.40078284707633405,
+            "tipo_efeito": "eta_quadrado",
+            "magnitude": "grande",
+            "forca": 0.6330741244722723,
+            "n": 150,
+            "aviso_n": null,
+            "informacao_mutua": 0.2994243107086385,
+            "bruto": {
+              "aplicavel": true,
+              "grupos": 3,
+              "n": 150,
+              "menor_grupo": 50,
+              "normalidade_por_grupo": {
+                "setosa": true,
+                "versicolor": true,
+                "virginica": true
+              },
+              "todos_normais": true,
+              "homogeneidade": {
+                "teste": "levene",
+                "estatistica": 0.6006218158611861,
+                "p_valor": 0.5498108079674341,
+                "homogeneas": true
+              },
+              "aviso_n": null,
+              "teste": "anova",
+              "criterio": "normal_homogeneo",
+              "estatistica": 49.160040089612075,
+              "p_valor": 4.492017133309084e-17,
+              "tamanho_efeito": 0.40078284707633405,
+              "tipo_efeito": "eta_quadrado",
+              "magnitude": "grande",
+              "forca": 0.6330741244722723,
+              "significativo": true,
+              "p_valor_ajustado": 4.492017133309084e-17
+            },
+            "p_valor_ajustado": 4.492017133309084e-17,
+            "significativo": true,
+            "posicao": 4
+          }
+        ],
+        "ignoradas": []
+      },
+      "divisao": {
+        "estrategia": "estratificada",
+        "coluna": "especie",
+        "motivo": "classificacao"
+      }
+    }
+  },
+  "achados": [
+    {
+      "chave": "achados.duplicatas_linhas",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "1 duplicated rows (0.7% of the dataset). Remove them before the train/test split so rows do not leak across partitions."
+    },
+    {
+      "chave": "univariada.outliers.winsorizar",
+      "coluna": "sepal_width",
+      "severidade": "media",
+      "texto": "'sepal_width': 4 outliers by IQR (2.7%) and 0 by MAD. Recommendation: winsorize, capping values at the IQR limits."
+    },
+    {
+      "chave": "bivariada.correlacao_alta",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "'petal_length' and 'petal_width' are highly correlated (Pearson = 0.963, Spearman = 0.938). Consider dropping one of them or combining them."
+    },
+    {
+      "chave": "bivariada.vif_alto",
+      "coluna": "petal_length",
+      "severidade": "media",
+      "texto": "'petal_length' has VIF = 31.261 (limit 10.000): high multicollinearity."
+    },
+    {
+      "chave": "bivariada.vif_alto",
+      "coluna": "petal_width",
+      "severidade": "media",
+      "texto": "'petal_width' has VIF = 16.090 (limit 10.000): high multicollinearity."
+    },
+    {
+      "chave": "alvo.divisao.estratificada",
+      "coluna": null,
+      "severidade": "media",
+      "texto": "Use a split stratified by the target 'especie' to keep the class proportions."
+    },
+    {
+      "chave": "univariada.normalidade.rejeita",
+      "coluna": "sepal_length",
+      "severidade": "baixa",
+      "texto": "Shapiro-Wilk: p = 0.010 < α = 0.050: H0 is rejected, the distribution of 'sepal_length' is not normal."
+    },
+    {
+      "chave": "univariada.normalidade.escolha_padrao",
+      "coluna": "sepal_length",
+      "severidade": "baixa",
+      "texto": "With n = 150, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+    },
+    {
+      "chave": "univariada.assimetria.simetrica",
+      "coluna": "sepal_length",
+      "severidade": "baixa",
+      "texto": "The distribution of 'sepal_length' is approximately symmetric (skewness = 0.315, excess kurtosis = -0.552)."
+    },
+    {
+      "chave": "univariada.outliers.nenhum",
+      "coluna": "sepal_length",
+      "severidade": "baixa",
+      "texto": "'sepal_length': no outliers by the IQR rule (0 by MAD)."
+    },
+    {
+      "chave": "univariada.transformacao.nenhuma",
+      "coluna": "sepal_length",
+      "severidade": "baixa",
+      "texto": "'sepal_length': no transformation needed (skewness = 0.315)."
+    },
+    {
+      "chave": "univariada.escala.minmax",
+      "coluna": "sepal_length",
+      "severidade": "baixa",
+      "texto": "'sepal_length': MinMaxScaler, because the distribution is not normal and there are almost no outliers."
+    },
+    {
+      "chave": "univariada.normalidade.aceita",
+      "coluna": "sepal_width",
+      "severidade": "baixa",
+      "texto": "Shapiro-Wilk: p = 0.101 ≥ α = 0.050: H0 is not rejected, there is no evidence against the normality of 'sepal_width'."
+    },
+    {
+      "chave": "univariada.normalidade.escolha_padrao",
+      "coluna": "sepal_width",
+      "severidade": "baixa",
+      "texto": "With n = 150, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+    },
+    {
+      "chave": "univariada.assimetria.simetrica",
+      "coluna": "sepal_width",
+      "severidade": "baixa",
+      "texto": "The distribution of 'sepal_width' is approximately symmetric (skewness = 0.319, excess kurtosis = 0.228)."
+    },
+    {
+      "chave": "univariada.transformacao.nenhuma",
+      "coluna": "sepal_width",
+      "severidade": "baixa",
+      "texto": "'sepal_width': no transformation needed (skewness = 0.319)."
+    },
+    {
+      "chave": "univariada.escala.robusta",
+      "coluna": "sepal_width",
+      "severidade": "baixa",
+      "texto": "'sepal_width': RobustScaler, because of outliers or strong skewness."
+    },
+    {
+      "chave": "univariada.normalidade.rejeita",
+      "coluna": "petal_length",
+      "severidade": "baixa",
+      "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'petal_length' is not normal."
+    },
+    {
+      "chave": "univariada.normalidade.escolha_padrao",
+      "coluna": "petal_length",
+      "severidade": "baixa",
+      "texto": "With n = 150, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+    },
+    {
+      "chave": "univariada.assimetria.simetrica",
+      "coluna": "petal_length",
+      "severidade": "baixa",
+      "texto": "The distribution of 'petal_length' is approximately symmetric (skewness = -0.275, excess kurtosis = -1.402)."
+    },
+    {
+      "chave": "univariada.outliers.nenhum",
+      "coluna": "petal_length",
+      "severidade": "baixa",
+      "texto": "'petal_length': no outliers by the IQR rule (0 by MAD)."
+    },
+    {
+      "chave": "univariada.transformacao.nenhuma",
+      "coluna": "petal_length",
+      "severidade": "baixa",
+      "texto": "'petal_length': no transformation needed (skewness = -0.275)."
+    },
+    {
+      "chave": "univariada.escala.minmax",
+      "coluna": "petal_length",
+      "severidade": "baixa",
+      "texto": "'petal_length': MinMaxScaler, because the distribution is not normal and there are almost no outliers."
+    },
+    {
+      "chave": "univariada.normalidade.rejeita",
+      "coluna": "petal_width",
+      "severidade": "baixa",
+      "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'petal_width' is not normal."
+    },
+    {
+      "chave": "univariada.normalidade.escolha_padrao",
+      "coluna": "petal_width",
+      "severidade": "baixa",
+      "texto": "With n = 150, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+    },
+    {
+      "chave": "univariada.assimetria.simetrica",
+      "coluna": "petal_width",
+      "severidade": "baixa",
+      "texto": "The distribution of 'petal_width' is approximately symmetric (skewness = -0.103, excess kurtosis = -1.341)."
+    },
+    {
+      "chave": "univariada.outliers.nenhum",
+      "coluna": "petal_width",
+      "severidade": "baixa",
+      "texto": "'petal_width': no outliers by the IQR rule (0 by MAD)."
+    },
+    {
+      "chave": "univariada.transformacao.nenhuma",
+      "coluna": "petal_width",
+      "severidade": "baixa",
+      "texto": "'petal_width': no transformation needed (skewness = -0.103)."
+    },
+    {
+      "chave": "univariada.escala.minmax",
+      "coluna": "petal_width",
+      "severidade": "baixa",
+      "texto": "'petal_width': MinMaxScaler, because the distribution is not normal and there are almost no outliers."
+    },
+    {
+      "chave": "univariada.categoria_dominante",
+      "coluna": "especie",
+      "severidade": "baixa",
+      "texto": "The dominant category of 'especie' is 'setosa' (33.3% of rows)."
+    },
+    {
+      "chave": "univariada.entropia",
+      "coluna": "especie",
+      "severidade": "baixa",
+      "texto": "Entropy of 'especie': 1.585 bits (1.000 of the maximum possible)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.welch_anova",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'sepal_length' by 'especie': normality accepted in all groups, but unequal variances (Levene, p < 0.001): Welch-ANOVA."
+    },
+    {
+      "chave": "bivariada.grupos.significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Welch's ANOVA of 'sepal_length' by 'especie': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (eta² = 0.619)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.anova",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'sepal_width' by 'especie': normality accepted in all groups and homogeneous variances (Levene, p = 0.550): ANOVA."
+    },
+    {
+      "chave": "bivariada.grupos.significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "ANOVA of 'sepal_width' by 'especie': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (eta² = 0.401)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.welch_anova",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'petal_length' by 'especie': normality accepted in all groups, but unequal variances (Levene, p < 0.001): Welch-ANOVA."
+    },
+    {
+      "chave": "bivariada.grupos.significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Welch's ANOVA of 'petal_length' by 'especie': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (eta² = 0.941)."
+    },
+    {
+      "chave": "bivariada.grupos.escolha.kruskal",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "'petal_width' by 'especie': normality rejected in at least one group (Brown-Forsythe, p < 0.001): Kruskal-Wallis, which does not assume normality."
+    },
+    {
+      "chave": "bivariada.grupos.significativo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Kruskal-Wallis of 'petal_width' by 'especie': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (eta² (Kruskal-Wallis) = 0.879)."
+    },
+    {
+      "chave": "alvo.classes.balanceado",
+      "coluna": "especie",
+      "severidade": "baixa",
+      "texto": "The target 'especie' is balanced (ratio between the largest and smallest class = 1.000; 'setosa' vs 'virginica')."
+    },
+    {
+      "chave": "alvo.ranking.topo",
+      "coluna": null,
+      "severidade": "baixa",
+      "texto": "Features most associated with the target 'especie', after multiple-comparison correction: petal_length, petal_width, sepal_length."
+    }
+  ],
+  "codificacao": [
+    {
+      "coluna": "sepal_length",
+      "tipo": "continuous numeric",
+      "precisa_codificador": false,
+      "codificador": "nenhum",
+      "codificador_recomendado": "none (already numeric)",
+      "justificativa": "'sepal_length' is already numeric; only scaling and missing values need handling.",
+      "observacoes": [
+        "Standardize 'sepal_length': linear models and neural networks are sensitive to scale."
+      ]
+    },
+    {
+      "coluna": "sepal_width",
+      "tipo": "continuous numeric",
+      "precisa_codificador": false,
+      "codificador": "nenhum",
+      "codificador_recomendado": "none (already numeric)",
+      "justificativa": "'sepal_width' is already numeric; only scaling and missing values need handling.",
+      "observacoes": [
+        "Standardize 'sepal_width': linear models and neural networks are sensitive to scale."
+      ]
+    },
+    {
+      "coluna": "petal_length",
+      "tipo": "continuous numeric",
+      "precisa_codificador": false,
+      "codificador": "nenhum",
+      "codificador_recomendado": "none (already numeric)",
+      "justificativa": "'petal_length' is already numeric; only scaling and missing values need handling.",
+      "observacoes": [
+        "Standardize 'petal_length': linear models and neural networks are sensitive to scale."
+      ]
+    },
+    {
+      "coluna": "petal_width",
+      "tipo": "continuous numeric",
+      "precisa_codificador": false,
+      "codificador": "nenhum",
+      "codificador_recomendado": "none (already numeric)",
+      "justificativa": "'petal_width' is already numeric; only scaling and missing values need handling.",
+      "observacoes": [
+        "Standardize 'petal_width': linear models and neural networks are sensitive to scale."
+      ]
+    }
+  ],
+  "imputacao": [
+    {
+      "coluna": "sepal_length",
+      "estrategia": "mean (SimpleImputer)",
+      "estrategia_id": "media",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'sepal_length' has no missing values today; the median or mean stays in the pipeline as a safeguard for new data.",
+      "observacoes": []
+    },
+    {
+      "coluna": "sepal_width",
+      "estrategia": "median (SimpleImputer)",
+      "estrategia_id": "mediana",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'sepal_width' has no missing values today; the median or mean stays in the pipeline as a safeguard for new data.",
+      "observacoes": []
+    },
+    {
+      "coluna": "petal_length",
+      "estrategia": "mean (SimpleImputer)",
+      "estrategia_id": "media",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'petal_length' has no missing values today; the median or mean stays in the pipeline as a safeguard for new data.",
+      "observacoes": []
+    },
+    {
+      "coluna": "petal_width",
+      "estrategia": "mean (SimpleImputer)",
+      "estrategia_id": "media",
+      "indicador_ausencia": false,
+      "preventiva": true,
+      "justificativa": "'petal_width' has no missing values today; the median or mean stays in the pipeline as a safeguard for new data.",
+      "observacoes": []
+    }
+  ],
+  "secoes": [
+    {
+      "id": "resumo_executivo",
+      "titulo": "Executive summary",
+      "blocos": [
+        {
+          "tipo": "lista",
+          "itens": [
+            "The dataset has 150 rows and 5 columns.",
+            "Target variable: 'especie' (task inferred: multiclass classification)."
+          ],
+          "ordenada": false
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "0 high-severity, 6 medium-severity and 35 low-severity findings were recorded."
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "1 duplicated rows (0.7% of the dataset). Remove them before the train/test split so rows do not leak across partitions."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'sepal_width': 4 outliers by IQR (2.7%) and 0 by MAD. Recommendation: winsorize, capping values at the IQR limits."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'petal_length' and 'petal_width' are highly correlated (Pearson = 0.963, Spearman = 0.938). Consider dropping one of them or combining them."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'petal_length' has VIF = 31.261 (limit 10.000): high multicollinearity."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'petal_width' has VIF = 16.090 (limit 10.000): high multicollinearity."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Use a split stratified by the target 'especie' to keep the class proportions."
+            }
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Next steps, in priority order:"
+        },
+        {
+          "tipo": "lista",
+          "itens": [
+            "Remove the 1 duplicated rows before splitting train and test.",
+            "Reduce collinearity (high VIF) in: petal_length, petal_width.",
+            "Split the data with the recommended strategy: stratified split.",
+            "Use the sugestao_preprocessamento.py file and fit the preprocessor on the training set only."
+          ],
+          "ordenada": true
+        }
+      ]
+    },
+    {
+      "id": "visao_geral",
+      "titulo": "Overview",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "titulo": "Dimensions",
+          "colunas": [
+            "Indicator",
+            "Value"
+          ],
+          "linhas": [
+            [
+              "Rows",
+              "150"
+            ],
+            [
+              "Columns",
+              "5"
+            ],
+            [
+              "Memory (MB)",
+              "0.007"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Detected types",
+          "colunas": [
+            "Variable",
+            "Type",
+            "Missing"
+          ],
+          "linhas": [
+            [
+              "sepal_length",
+              "continuous numeric",
+              "0.0%"
+            ],
+            [
+              "sepal_width",
+              "continuous numeric",
+              "0.0%"
+            ],
+            [
+              "petal_length",
+              "continuous numeric",
+              "0.0%"
+            ],
+            [
+              "petal_width",
+              "continuous numeric",
+              "0.0%"
+            ],
+            [
+              "especie",
+              "nominal categorical",
+              "0.0%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qualidade",
+      "titulo": "Data quality",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Duplicated rows: 1 (0.7% of the total)."
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "1 duplicated rows (0.7% of the dataset). Remove them before the train/test split so rows do not leak across partitions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "univariada",
+      "titulo": "Univariate analysis",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "titulo": "Numeric variables",
+          "colunas": [
+            "Variable",
+            "n",
+            "Mean",
+            "Median",
+            "Std. deviation",
+            "Skewness",
+            "Kurtosis",
+            "Normality",
+            "Outliers (IQR)",
+            "Transformation",
+            "Scaler"
+          ],
+          "linhas": [
+            [
+              "sepal_length",
+              "150",
+              "5.843",
+              "5.800",
+              "0.828",
+              "0.315",
+              "-0.552",
+              "Shapiro-Wilk (p 0.010): no",
+              "0.0%",
+              "none",
+              "MinMaxScaler"
+            ],
+            [
+              "sepal_width",
+              "150",
+              "3.057",
+              "3.000",
+              "0.436",
+              "0.319",
+              "0.228",
+              "Shapiro-Wilk (p 0.101): yes",
+              "2.7%",
+              "none",
+              "RobustScaler"
+            ],
+            [
+              "petal_length",
+              "150",
+              "3.758",
+              "4.350",
+              "1.765",
+              "-0.275",
+              "-1.402",
+              "Shapiro-Wilk (p < 0.001): no",
+              "0.0%",
+              "none",
+              "MinMaxScaler"
+            ],
+            [
+              "petal_width",
+              "150",
+              "1.199",
+              "1.300",
+              "0.762",
+              "-0.103",
+              "-1.341",
+              "Shapiro-Wilk (p < 0.001): no",
+              "0.0%",
+              "none",
+              "MinMaxScaler"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Categorical variables",
+          "colunas": [
+            "Variable",
+            "Categories",
+            "Dominant",
+            "Normalized entropy",
+            "Rare"
+          ],
+          "linhas": [
+            [
+              "especie",
+              "3",
+              "setosa (33.3%)",
+              "1.000",
+              "0"
+            ]
+          ]
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'sepal_width': 4 outliers by IQR (2.7%) and 0 by MAD. Recommendation: winsorize, capping values at the IQR limits."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Shapiro-Wilk: p = 0.010 < α = 0.050: H0 is rejected, the distribution of 'sepal_length' is not normal."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "With n = 150, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The distribution of 'sepal_length' is approximately symmetric (skewness = 0.315, excess kurtosis = -0.552)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'sepal_length': no outliers by the IQR rule (0 by MAD)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'sepal_length': no transformation needed (skewness = 0.315)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'sepal_length': MinMaxScaler, because the distribution is not normal and there are almost no outliers."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Shapiro-Wilk: p = 0.101 ≥ α = 0.050: H0 is not rejected, there is no evidence against the normality of 'sepal_width'."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "With n = 150, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The distribution of 'sepal_width' is approximately symmetric (skewness = 0.319, excess kurtosis = 0.228)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'sepal_width': no transformation needed (skewness = 0.319)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'sepal_width': RobustScaler, because of outliers or strong skewness."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'petal_length' is not normal."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "With n = 150, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The distribution of 'petal_length' is approximately symmetric (skewness = -0.275, excess kurtosis = -1.402)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'petal_length': no outliers by the IQR rule (0 by MAD)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'petal_length': no transformation needed (skewness = -0.275)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'petal_length': MinMaxScaler, because the distribution is not normal and there are almost no outliers."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Shapiro-Wilk: p < 0.001 < α = 0.050: H0 is rejected, the distribution of 'petal_width' is not normal."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "With n = 150, the main test is Shapiro-Wilk (valid up to 5000 observations); the other tests serve as confirmation."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The distribution of 'petal_width' is approximately symmetric (skewness = -0.103, excess kurtosis = -1.341)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'petal_width': no outliers by the IQR rule (0 by MAD)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'petal_width': no transformation needed (skewness = -0.103)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'petal_width': MinMaxScaler, because the distribution is not normal and there are almost no outliers."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The dominant category of 'especie' is 'setosa' (33.3% of rows)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Entropy of 'especie': 1.585 bits (1.000 of the maximum possible)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bivariada",
+      "titulo": "Bivariate and multivariate analysis",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "titulo": "Correlations between numeric variables (adjusted p)",
+          "colunas": [
+            "Variable A",
+            "Variable B",
+            "n",
+            "Pearson",
+            "Spearman",
+            "Kendall"
+          ],
+          "linhas": [
+            [
+              "petal_length",
+              "petal_width",
+              "150",
+              "0.963 (p < 0.001)",
+              "0.938 (p < 0.001)",
+              "0.807 (p < 0.001)"
+            ],
+            [
+              "sepal_length",
+              "petal_length",
+              "150",
+              "0.872 (p < 0.001)",
+              "0.882 (p < 0.001)",
+              "0.719 (p < 0.001)"
+            ],
+            [
+              "sepal_length",
+              "petal_width",
+              "150",
+              "0.818 (p < 0.001)",
+              "0.834 (p < 0.001)",
+              "0.655 (p < 0.001)"
+            ],
+            [
+              "sepal_width",
+              "petal_length",
+              "150",
+              "-0.428 (p < 0.001)",
+              "-0.310 (p < 0.001)",
+              "-0.186 (p 0.002)"
+            ],
+            [
+              "sepal_width",
+              "petal_width",
+              "150",
+              "-0.366 (p < 0.001)",
+              "-0.289 (p < 0.001)",
+              "-0.157 (p 0.009)"
+            ],
+            [
+              "sepal_length",
+              "sepal_width",
+              "150",
+              "-0.118 (p 0.152)",
+              "-0.167 (p 0.041)",
+              "-0.077 (p 0.183)"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Group comparisons",
+          "colunas": [
+            "Numeric",
+            "Categorical",
+            "Test",
+            "Adjusted p",
+            "Effect size",
+            "Magnitude"
+          ],
+          "linhas": [
+            [
+              "petal_length",
+              "especie",
+              "Welch's ANOVA",
+              "< 0.001",
+              "eta² = 0.941",
+              "large"
+            ],
+            [
+              "petal_width",
+              "especie",
+              "Kruskal-Wallis",
+              "< 0.001",
+              "eta² (Kruskal-Wallis) = 0.879",
+              "large"
+            ],
+            [
+              "sepal_length",
+              "especie",
+              "Welch's ANOVA",
+              "< 0.001",
+              "eta² = 0.619",
+              "large"
+            ],
+            [
+              "sepal_width",
+              "especie",
+              "ANOVA",
+              "< 0.001",
+              "eta² = 0.401",
+              "large"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Variance inflation factor (VIF)",
+          "colunas": [
+            "Variable",
+            "VIF",
+            "Above threshold"
+          ],
+          "linhas": [
+            [
+              "petal_length",
+              "31.261",
+              "yes"
+            ],
+            [
+              "petal_width",
+              "16.090",
+              "yes"
+            ],
+            [
+              "sepal_length",
+              "7.073",
+              "no"
+            ],
+            [
+              "sepal_width",
+              "2.101",
+              "no"
+            ]
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Condition number of the correlation matrix: 11.870."
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'petal_length' and 'petal_width' are highly correlated (Pearson = 0.963, Spearman = 0.938). Consider dropping one of them or combining them."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'petal_length' has VIF = 31.261 (limit 10.000): high multicollinearity."
+            },
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "'petal_width' has VIF = 16.090 (limit 10.000): high multicollinearity."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'sepal_length' by 'especie': normality accepted in all groups, but unequal variances (Levene, p < 0.001): Welch-ANOVA."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Welch's ANOVA of 'sepal_length' by 'especie': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (eta² = 0.619)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'sepal_width' by 'especie': normality accepted in all groups and homogeneous variances (Levene, p = 0.550): ANOVA."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "ANOVA of 'sepal_width' by 'especie': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (eta² = 0.401)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'petal_length' by 'especie': normality accepted in all groups, but unequal variances (Levene, p < 0.001): Welch-ANOVA."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Welch's ANOVA of 'petal_length' by 'especie': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (eta² = 0.941)."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "'petal_width' by 'especie': normality rejected in at least one group (Brown-Forsythe, p < 0.001): Kruskal-Wallis, which does not assume normality."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Kruskal-Wallis of 'petal_width' by 'especie': p < 0.001, adjusted p < 0.001 < α = 0.050: H0 is rejected, the groups differ (eta² (Kruskal-Wallis) = 0.879)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alvo",
+      "titulo": "Target variable",
+      "blocos": [
+        {
+          "tipo": "tabela",
+          "titulo": "Target classes",
+          "colunas": [
+            "Class",
+            "Count",
+            "Percentage"
+          ],
+          "linhas": [
+            [
+              "setosa",
+              "50",
+              "33.3%"
+            ],
+            [
+              "versicolor",
+              "50",
+              "33.3%"
+            ],
+            [
+              "virginica",
+              "50",
+              "33.3%"
+            ]
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Variables ranked by association with the target",
+          "colunas": [
+            "Rank",
+            "Variable",
+            "Type",
+            "Test",
+            "Adjusted p",
+            "Significant",
+            "Effect size",
+            "Mutual information"
+          ],
+          "linhas": [
+            [
+              "1",
+              "petal_length",
+              "continuous numeric",
+              "Welch's ANOVA",
+              "< 0.001",
+              "yes",
+              "0.941 (large)",
+              "0.993"
+            ],
+            [
+              "2",
+              "petal_width",
+              "continuous numeric",
+              "Kruskal-Wallis",
+              "< 0.001",
+              "yes",
+              "0.879 (large)",
+              "0.986"
+            ],
+            [
+              "3",
+              "sepal_length",
+              "continuous numeric",
+              "Welch's ANOVA",
+              "< 0.001",
+              "yes",
+              "0.619 (large)",
+              "0.511"
+            ],
+            [
+              "4",
+              "sepal_width",
+              "continuous numeric",
+              "ANOVA",
+              "< 0.001",
+              "yes",
+              "0.401 (large)",
+              "0.299"
+            ]
+          ]
+        },
+        {
+          "tipo": "achados",
+          "itens": [
+            {
+              "severidade": "media",
+              "rotulo": "medium",
+              "texto": "Use a split stratified by the target 'especie' to keep the class proportions."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "The target 'especie' is balanced (ratio between the largest and smallest class = 1.000; 'setosa' vs 'virginica')."
+            },
+            {
+              "severidade": "baixa",
+              "rotulo": "low",
+              "texto": "Features most associated with the target 'especie', after multiple-comparison correction: petal_length, petal_width, sepal_length."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codificacao",
+      "titulo": "Encoding recommendations",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "The recommendations consider the model family: linear models."
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Encoding decision per variable",
+          "colunas": [
+            "Variable",
+            "Type",
+            "Needs encoder",
+            "Recommended encoder",
+            "Rationale",
+            "Notes"
+          ],
+          "linhas": [
+            [
+              "sepal_length",
+              "continuous numeric",
+              "no",
+              "none (already numeric)",
+              "'sepal_length' is already numeric; only scaling and missing values need handling.",
+              "Standardize 'sepal_length': linear models and neural networks are sensitive to scale."
+            ],
+            [
+              "sepal_width",
+              "continuous numeric",
+              "no",
+              "none (already numeric)",
+              "'sepal_width' is already numeric; only scaling and missing values need handling.",
+              "Standardize 'sepal_width': linear models and neural networks are sensitive to scale."
+            ],
+            [
+              "petal_length",
+              "continuous numeric",
+              "no",
+              "none (already numeric)",
+              "'petal_length' is already numeric; only scaling and missing values need handling.",
+              "Standardize 'petal_length': linear models and neural networks are sensitive to scale."
+            ],
+            [
+              "petal_width",
+              "continuous numeric",
+              "no",
+              "none (already numeric)",
+              "'petal_width' is already numeric; only scaling and missing values need handling.",
+              "Standardize 'petal_width': linear models and neural networks are sensitive to scale."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imputacao",
+      "titulo": "Imputation recommendations",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "No column has missing values; the pipeline keeps only preventive imputers."
+        }
+      ]
+    },
+    {
+      "id": "codigo",
+      "titulo": "Suggested preprocessing code",
+      "blocos": [
+        {
+          "tipo": "paragrafo",
+          "texto": "The file sugestao_preprocessamento.py contains the code below. Fit the preprocessor on the training data only."
+        },
+        {
+          "tipo": "codigo",
+          "texto": "\"\"\"Preprocessing suggested by eda-auto-ds. Review before using: fit the preprocessor on the training set only.\"\"\"\n\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import MinMaxScaler, RobustScaler\n\nCOLUNA_ALVO = \"especie\"\nCOLUNAS_DESCARTADAS = []\nFAMILIA_MODELO = \"linear\"\n\n\ndef construir_preprocessador() -> ColumnTransformer:\n    \"\"\"Imputation and encoding recommended for each column.\"\"\"\n    return ColumnTransformer(\n        [\n            (\n                \"numericas_1\",\n                Pipeline(\n                    [\n                        (\"imputador\", SimpleImputer(strategy=\"mean\")),\n                        (\"escalonador\", MinMaxScaler()),\n                    ]\n                ),\n                [\"sepal_length\", \"petal_length\", \"petal_width\"],\n            ),\n            (\n                \"numericas_2\",\n                Pipeline(\n                    [\n                        (\"imputador\", SimpleImputer(strategy=\"median\")),\n                        (\"escalonador\", RobustScaler()),\n                    ]\n                ),\n                [\"sepal_width\"],\n            ),\n        ],\n        remainder=\"drop\",\n    )\n\n\ndef construir_pipeline(modelo) -> Pipeline:\n    \"\"\"Chains the preprocessor and the given model.\"\"\"\n    return Pipeline([(\"preprocessamento\", construir_preprocessador()), (\"modelo\", modelo)])\n"
+        }
+      ]
+    }
+  ]
+}
