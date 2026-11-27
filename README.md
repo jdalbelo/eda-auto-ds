@@ -27,7 +27,7 @@ pip install eda-auto-ds
 Para desenvolver:
 
 ```bash
-git clone https://github.com/<usuario>/eda-auto-ds.git
+git clone https://github.com/jdalbelo/eda-auto-ds.git
 cd eda-auto-ds
 uv sync --extra dev        # ou: pip install -e ".[dev]"
 ```
@@ -206,7 +206,7 @@ pip install eda-auto-ds
 For development:
 
 ```bash
-git clone https://github.com/<user>/eda-auto-ds.git
+git clone https://github.com/jdalbelo/eda-auto-ds.git
 cd eda-auto-ds
 uv sync --extra dev        # or: pip install -e ".[dev]"
 ```
